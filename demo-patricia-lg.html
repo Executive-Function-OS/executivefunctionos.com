@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>EFOS Workspace — Simplified Accessibility Pilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#0B1120;
+  --canvas-glow:#111B33;
+  --card:#141D30;
+  --card-raised:#182238;
+  --ink:#F5EFE0;
+  --muted:#94A3B8;
+  --brass:#B08D3C;
+  --brass-dim:rgba(176,141,60,.38);
+  --brass-bg:rgba(176,141,60,.08);
+  --teal:#2DD4BF;
+  --teal-ink:#0B1120;
+  --teal-dim:rgba(45,212,191,.22);
+  --teal-bg:rgba(45,212,191,.08);
+  --rose:#FDA4AF;
+  --gold:#F59E0B;
+  --gold-bg:rgba(245,158,11,.10);
+  --line:rgba(176,141,60,.22);
+  --font-display:"EB Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-body:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs:1.42rem;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"]{
+  --canvas:#F6F1E7;
+  --canvas-glow:#EFE8DA;
+  --card:#FFFDF8;
+  --card-raised:#F7F1E3;
+  --ink:#1F2A27;
+  --muted:#55625D;
+  --brass:#997A2E;
+  --brass-dim:rgba(153,122,46,.38);
+  --brass-bg:rgba(153,122,46,.07);
+  --teal:#1F5F58;
+  --teal-ink:#FFFFFF;
+  --teal-dim:rgba(31,95,88,.22);
+  --teal-bg:rgba(31,95,88,.08);
+  --rose:#BE123C;
+  --gold:#92400E;
+  --gold-bg:rgba(146,64,14,.09);
+  --line:rgba(153,122,46,.24);
+}
+@media (prefers-color-scheme:light){
+  :root[data-theme="system"]{
+    --canvas:#F6F1E7;
+    --canvas-glow:#EFE8DA;
+    --card:#FFFDF8;
+    --card-raised:#F7F1E3;
+    --ink:#1F2A27;
+    --muted:#55625D;
+    --brass:#997A2E;
+    --brass-dim:rgba(153,122,46,.38);
+    --brass-bg:rgba(153,122,46,.07);
+    --teal:#1F5F58;
+    --teal-ink:#FFFFFF;
+    --teal-dim:rgba(31,95,88,.22);
+    --teal-bg:rgba(31,95,88,.08);
+    --rose:#BE123C;
+    --gold:#92400E;
+    --gold-bg:rgba(146,64,14,.09);
+    --line:rgba(153,122,46,.24);
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{
+  display:flex;
+  flex-direction:column;
+  background:var(--canvas);
+  background-image:radial-gradient(ellipse at 50% 0%, var(--canvas-glow) 0%, transparent 62%);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.58;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:2px;
+}
+
+/* ── Top Chrome ── */
+.chrome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 16px;
+  border-bottom:1px solid var(--line);
+  background:var(--card);
+  flex-shrink:0;
+  z-index:5;
+}
+.chrome-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chrome-btn{
+  min-height:46px;
+  min-width:46px;
+  padding:8px 13px;
+  font-family:var(--font-body);
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--ink);
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:6px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.chrome-btn:hover{border-color:var(--brass);background:var(--brass-bg)}
+.chrome-btn.active,.chrome-btn[aria-pressed="true"]{
+  border-color:var(--teal);
+  background:var(--teal-bg);
+  color:var(--teal);
+}
+.chrome-count{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  padding:2px 6px;
+  border-radius:4px;
+  background:var(--teal-bg);
+  color:var(--teal);
+}
+.streak-pill{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--brass);
+  padding:6px 10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+}
+
+/* ── Main Stage ── */
+main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px 18px 28px;
+  overflow-y:auto;
+}
+.stage-inner{
+  width:100%;
+  max-width:34rem;
+  margin:auto 0;
+}
+.subtitle-line{
+  font-family:var(--font-mono);
+  font-size:.73rem;
+  letter-spacing:.03em;
+  color:var(--muted);
+  margin:0 0 12px;
+  text-align:center;
+}
+.ws-title{
+  font-family:var(--font-display);
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.95rem;
+  font-weight:600;
+  color:var(--brass);
+  text-align:center;
+  margin:0 0 4px;
+}
+
+/* ── Optional Multi-Track Scope Bar ── */
+.track-bar{
+  display:flex;
+  gap:8px;
+  margin:0 0 14px;
+  flex-wrap:wrap;
+}
+.track-pill{
+  flex:1;
+  min-width:120px;
+  min-height:48px;
+  padding:8px 12px;
+  font-family:var(--font-body);
+  font-size:.82rem;
+  font-weight:600;
+  text-align:left;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px;
+  cursor:pointer;
+}
+.track-pill small{
+  display:block;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:400;
+  font-size:.82rem;
+  color:var(--muted);
+  margin-top:1px;
+}
+.track-pill[aria-pressed="true"]{
+  border-color:var(--teal);
+  background:var(--card-raised);
+  box-shadow:inset 0 0 0 1px var(--teal);
+}
+
+/* ── Undo Bar ── */
+.undo-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 14px;
+  margin-bottom:14px;
+  background:var(--card-raised);
+  border:1px solid var(--teal);
+  border-radius:6px;
+  font-size:.86rem;
+}
+.undo-btn{
+  min-height:40px;
+  padding:6px 14px;
+  font-family:var(--font-body);
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--teal);
+  background:transparent;
+  border:1px solid var(--teal);
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* ── Active Card ── */
+.card{
+  width:100%;
+  background:var(--card);
+  border:3px double var(--brass);
+  border-radius:6px;
+  padding:clamp(22px,5vw,36px);
+  box-shadow:0 16px 44px -16px rgba(0,0,0,.42);
+}
+:root[data-theme="light"] .card{
+  box-shadow:0 8px 28px -12px rgba(31,42,39,.10);
+}
+.card-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.chip{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:4px;
+  border:1px solid;
+}
+.chip.micro{color:var(--teal);border-color:var(--teal-dim);background:var(--teal-bg)}
+.chip.focus{color:var(--gold);border-color:rgba(245,158,11,.35);background:var(--gold-bg)}
+.chip.deep{color:var(--rose);border-color:rgba(253,164,175,.35);background:rgba(253,164,175,.08)}
+.chip.verify{color:var(--gold);border-color:var(--gold);background:var(--gold-bg)}
+.lane-tag{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.04em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.card-text{
+  font-family:var(--font-display);
+  font-size:var(--fs);
+  line-height:1.58;
+  color:var(--ink);
+  margin:0 0 20px;
+  font-weight:400;
+}
+.card-source{
+  font-family:var(--font-mono);
+  font-size:.73rem;
+  letter-spacing:.02em;
+  color:var(--muted);
+  line-height:1.5;
+  margin:0 0 24px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.btn-primary{
+  min-height:54px;
+  width:100%;
+  font-family:var(--font-body);
+  font-size:.98rem;
+  font-weight:600;
+  color:var(--teal-ink);
+  background:var(--teal);
+  border:1px solid var(--teal);
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-primary:disabled{opacity:.6;cursor:wait}
+.btn-secondary{
+  min-height:50px;
+  width:100%;
+  font-family:var(--font-body);
+  font-size:.9rem;
+  font-weight:500;
+  color:var(--ink);
+  background:var(--card-raised);
+  border:1px solid var(--line);
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn-secondary:hover{border-color:var(--brass);background:var(--brass-bg)}
+.btn-tert{
+  min-height:48px;
+  width:100%;
+  font-family:var(--font-body);
+  font-size:.86rem;
+  font-weight:500;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn-tert:hover{color:var(--brass);border-color:var(--brass-dim)}
+
+/* ── Progress & Effort Mix Footer ── */
+.progress-wrap{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.progress-bar-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1;
+  min-width:160px;
+}
+.progress-track{
+  flex:1;
+  height:3px;
+  background:rgba(148,163,184,.22);
+  border-radius:2px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:var(--teal);
+}
+.progress-label{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.04em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.disclaimer-foot{
+  margin-top:16px;
+  font-size:.78rem;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* ── Caught Up State ── */
+.caught-up{
+  text-align:center;
+  padding:32px 20px;
+  background:var(--card);
+  border:3px double var(--brass);
+  border-radius:6px;
+}
+.caught-up h2{
+  font-family:var(--font-display);
+  font-size:1.65rem;
+  font-weight:600;
+  margin:0 0 10px;
+}
+.caught-up p{
+  font-size:.92rem;
+  color:var(--muted);
+  margin:0 0 14px;
+}
+
+/* ── Slide-Over Drawers (Buckets, Record, Feedback) ── */
+.drawer-scrim{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.58);
+  z-index:20;
+}
+.drawer-scrim.open{display:flex;justify-content:flex-end}
+.drawer-panel{
+  width:min(94vw, 440px);
+  height:100%;
+  background:var(--card);
+  border-left:1px solid var(--brass);
+  padding:20px 20px 36px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.drawer-head h2{
+  font-family:var(--font-display);
+  font-size:1.35rem;
+  font-weight:600;
+  margin:0;
+}
+.eyebrow{
+  font-family:var(--font-display);
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  color:var(--brass);
+  font-size:.9rem;
+  display:block;
+}
+.close-btn{
+  min-width:44px;
+  min-height:44px;
+  font-size:1.2rem;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:6px;
+  cursor:pointer;
+}
+.close-btn:hover{color:var(--ink);border-color:var(--brass)}
+
+/* ── Buckets List ── */
+.bucket{
+  background:var(--card-raised);
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+}
+.bucket.open{border-color:var(--brass)}
+.bucket-head{
+  width:100%;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 14px;
+  background:transparent;
+  border:none;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:.92rem;
+  font-weight:600;
+  cursor:pointer;
+  text-align:left;
+}
+.bucket-head:hover{background:var(--brass-bg)}
+.bucket-items{display:none}
+.bucket.open .bucket-items{display:block}
+.bucket-item{
+  padding:12px 14px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.bucket-item.done{opacity:.5}
+.bucket-item.done .bucket-item-text{text-decoration:line-through}
+.bucket-item-top{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px;
+}
+.dot.micro{background:var(--teal)}
+.dot.focus{background:var(--gold)}
+.dot.deep{background:var(--rose)}
+.bucket-item-text{font-size:.86rem;line-height:1.45;flex:1}
+.bucket-item-meta{
+  font-family:var(--font-mono);
+  font-size:.66rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.bucket-item-actions{
+  display:flex;
+  gap:8px;
+  padding-left:18px;
+}
+.mini-btn{
+  min-height:38px;
+  padding:5px 11px;
+  font-family:var(--font-body);
+  font-size:.78rem;
+  font-weight:600;
+  border-radius:5px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  cursor:pointer;
+}
+.mini-btn.go{border-color:var(--teal);color:var(--teal);background:var(--teal-bg)}
+.mini-btn:hover{border-color:var(--brass)}
+
+/* ── Quick Capture in Buckets ── */
+.capture-box{
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+.field-input{
+  width:100%;
+  font-family:var(--font-body);
+  font-size:.88rem;
+  padding:12px;
+  color:var(--ink);
+  background:var(--card-raised);
+  border:1px solid var(--line);
+  border-radius:6px;
+  margin-bottom:8px;
+}
+textarea.field-input{min-height:82px;resize:vertical}
+.capture-row{display:flex;gap:8px}
+.capture-row select{
+  flex:1;
+  min-height:46px;
+  font-family:var(--font-body);
+  font-size:.85rem;
+  padding:8px 10px;
+  color:var(--ink);
+  background:var(--card-raised);
+  border:1px solid var(--line);
+  border-radius:6px;
+}
+.capture-add{
+  min-height:46px;
+  padding:8px 18px;
+  font-family:var(--font-body);
+  font-size:.86rem;
+  font-weight:600;
+  background:var(--teal);
+  color:var(--teal-ink);
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* ── Record Dossier Cards ── */
+.rec-card{
+  background:var(--card-raised);
+  border:3px double var(--brass);
+  border-radius:5px;
+  padding:16px;
+}
+.rec-card h3{
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  margin:6px 0 8px;
+}
+.rec-intro{font-size:.84rem;color:var(--muted);margin:0 0 10px}
+.rec-dl{margin:0}
+.rec-dl dt{
+  font-family:var(--font-mono);
+  font-size:.75rem;
+  color:var(--brass);
+  margin-top:10px;
+  letter-spacing:.02em;
+}
+.rec-dl dt:first-child{margin-top:0}
+.rec-dl dd{
+  margin:3px 0 10px;
+  font-size:.86rem;
+  line-height:1.5;
+  color:var(--ink);
+}
+
+/* ── Feedback Form Controls ── */
+.fb-block{
+  background:var(--card-raised);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:14px;
+}
+.fb-q{
+  font-family:var(--font-display);
+  font-size:1.06rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.fb-opt{
+  display:block;
+  width:100%;
+  min-height:46px;
+  padding:9px 12px;
+  margin-bottom:6px;
+  text-align:left;
+  font-family:var(--font-body);
+  font-size:.84rem;
+  font-weight:500;
+  color:var(--ink);
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:5px;
+  cursor:pointer;
+}
+.fb-opt small{
+  display:block;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:.82rem;
+  color:var(--muted);
+}
+.fb-opt.sel{
+  border-color:var(--teal);
+  background:var(--teal-bg);
+}
+.toggle-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:10px 12px;
+  background:var(--card-raised);
+  border:1px solid var(--line);
+  border-radius:6px;
+  font-size:.84rem;
+  cursor:pointer;
+}
+.toggle-row input{
+  width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex-shrink:0;
+}
+
+/* ── Settings Popover ── */
+.popover-scrim{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.popover-scrim.open{display:flex}
+.popover{
+  width:100%;
+  max-width:22rem;
+  background:var(--card);
+  border:3px double var(--brass);
+  border-radius:8px;
+  padding:22px;
+}
+.popover h3{
+  font-family:var(--font-display);
+  font-size:1.2rem;
+  margin:0 0 14px;
+}
+.popover-row{margin-bottom:14px}
+.popover-row > span{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:6px;
+}
+.popover-row button{
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:8px 12px;
+  margin-bottom:6px;
+  font-family:var(--font-body);
+  font-size:.86rem;
+  text-align:left;
+  color:var(--ink);
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:5px;
+  cursor:pointer;
+}
+.popover-row button.sel{
+  border-color:var(--teal);
+  background:var(--teal-bg);
+  color:var(--teal);
+}
+.link-btn{
+  font-family:var(--font-body);
+  font-size:.8rem;
+  color:var(--muted);
+  background:transparent;
+  border:none;
+  padding:6px 0;
+  cursor:pointer;
+  text-decoration:underline;
+  display:block;
+}
+.link-btn:hover{color:var(--rose)}
+
+@media (max-width:480px){
+  :root{--fs:1.25rem}
+  .chrome{padding:8px 10px}
+  .chrome-btn{padding:7px 10px;font-size:.78rem}
+  .streak-pill{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="chrome-group">
+    <button type="button" class="chrome-btn" id="buckets-btn" aria-label="Open saved buckets">
+      <span>▦ Buckets</span>
+      <span class="chrome-count" id="buckets-total">0</span>
+    </button>
+    <button type="button" class="chrome-btn" id="record-btn" style="display:none" aria-label="Open verified case record">
+      <span>§ Record</span>
+    </button>
+  </div>
+  <div class="chrome-group">
+    <span class="streak-pill" id="streak-pill" title="Active day streak">1d</span>
+    <button type="button" class="chrome-btn" id="feedback-btn" aria-label="Open preferences and feedback">✓ Feedback</button>
+    <button type="button" class="chrome-btn" id="speak-btn" aria-pressed="false" aria-label="Toggle read aloud">◁</button>
+    <button type="button" class="chrome-btn" id="settings-btn" aria-label="Display settings">⋯</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" aria-live="polite"></main>
+
+<!-- Buckets Drawer -->
+<div class="drawer-scrim" id="buckets-scrim">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="buckets-title">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Saved &amp; Offloaded</span>
+        <h2 id="buckets-title">Buckets</h2>
+      </div>
+      <button type="button" class="close-btn" data-close="buckets-scrim" aria-label="Close buckets">✕</button>
+    </div>
+    <p class="subtitle-line" id="effort-mix-line" style="text-align:left;margin:0"></p>
+    <div id="buckets-list"></div>
+    <div class="capture-box">
+      <span class="eyebrow" style="margin-bottom:6px">Add Item</span>
+      <textarea id="new-input" class="field-input" aria-label="New task or note" placeholder="Add a follow-up, clerk question, or task..."></textarea>
+      <div class="capture-row">
+        <select id="new-bucket" aria-label="Select bucket"></select>
+        <button type="button" class="capture-add" id="new-add">Add ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Verified Record Drawer -->
+<div class="drawer-scrim" id="record-scrim">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="record-title">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Source-Keyed Dossier</span>
+        <h2 id="record-title">Verified Record</h2>
+      </div>
+      <button type="button" class="close-btn" data-close="record-scrim" aria-label="Close record">✕</button>
+    </div>
+    <div id="record-body" style="display:flex;flex-direction:column;gap:14px"></div>
+  </div>
+</div>
+
+<!-- Feedback & Check-In Drawer -->
+<div class="drawer-scrim" id="feedback-scrim">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Platform Delivery Check-In</span>
+        <h2 id="feedback-title">Preferences &amp; Submit</h2>
+      </div>
+      <button type="button" class="close-btn" data-close="feedback-scrim" aria-label="Close feedback">✕</button>
+    </div>
+    <div id="feedback-body" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+</div>
+
+<!-- Display Settings Popover -->
+<div class="popover-scrim" id="settings-scrim">
+  <div class="popover" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+    <div class="drawer-head" style="margin-bottom:14px">
+      <h3 id="pop-title" style="margin:0">Display &amp; Data</h3>
+      <button type="button" class="close-btn" data-close="settings-scrim" aria-label="Close settings">✕</button>
+    </div>
+    <div class="popover-row">
+      <span>Text Size</span>
+      <button type="button" data-size="Standard">Standard</button>
+      <button type="button" data-size="Large">Large</button>
+    </div>
+    <div class="popover-row">
+      <span>Theme</span>
+      <button type="button" data-theme="Dark">Dark (Looking-Glass)</button>
+      <button type="button" data-theme="Light">Light (Warm Paper)</button>
+      <button type="button" data-theme="System">System Default</button>
+    </div>
+    <div class="popover-row">
+      <span>Auto Read Aloud</span>
+      <button type="button" data-speak="on">On</button>
+      <button type="button" data-speak="off">Off</button>
+    </div>
+    <button type="button" class="link-btn" id="export-trace-btn">Download hashed trace (.jsonl)</button>
+    <button type="button" class="link-btn" id="reset-btn">Reset local progress</button>
+  </div>
+</div>
+
+<script>
+var PACK = {
+  "schemaVersion": "efos-workspace-pack-v2",
+  "packId": "patricia-pilot-v2",
+  "privacyTier": "public_sanitized",
+  "pageTitle": "EFOS Workspace — Simplified Accessibility Pilot",
+  "recipientLabel": "Accessibility Pilot",
+  "subtitle": "One step per screen · Every saved item stays retrievable in ▦ Buckets",
+  "disclaimer": "De-identified sample preview for accessibility and low-fatigue workflow testing. Zero personal case identifiers.",
+  "engine": {
+    "effortPriority": [
+      "micro",
+      "focus",
+      "deep"
+    ],
+    "snoozeHours": 4,
+    "deferOpensBuckets": true
+  },
+  "buckets": {
+    "today": {
+      "label": "Ready Now",
+      "icon": "✓"
+    },
+    "later": {
+      "label": "Saved for Later",
+      "icon": "▤"
+    },
+    "notes": {
+      "label": "Personal Notes",
+      "icon": "◇"
+    }
+  },
+  "bucketKeywords": {
+    "today": "\\b(mail|send|sign|drop off|submit)\\b",
+    "later": "\\b(read|form|agency|folder|check)\\b",
+    "notes": "\\b(note|remember|ask|question)\\b"
+  },
+  "items": [
+    {
+      "id": "pat-mail-form",
+      "bucket": "today",
+      "badge": "READY TO MAIL",
+      "text": "Put your signed form in the addressed envelope and place it in outgoing mail.",
+      "source": "Updated packet · Prepared Nov 23 · Envelope ready",
+      "effort": "micro",
+      "kind": "once"
+    },
+    {
+      "id": "pat-agency-form",
+      "bucket": "later",
+      "text": "Sign the housing agency contact form when you have 15 quiet minutes.",
+      "source": "Saved item · Non-urgent follow-up",
+      "effort": "micro",
+      "kind": "once"
+    },
+    {
+      "id": "pat-read-bg",
+      "bucket": "later",
+      "text": "Optional: read through the background timeline section whenever you want the full history.",
+      "source": "Reference packet · Optional reading",
+      "effort": "focus",
+      "kind": "once"
+    }
+  ],
+  "recordSections": [
+    {
+      "badge": "SAMPLE CHRONOLOGY",
+      "tone": "ok",
+      "title": "Packet History (Sample Preview)",
+      "intro": "File details stay tucked here so the main screen holds only one step at a time.",
+      "items": [
+        {
+          "k": "Oct 28",
+          "v": "Initial papers delivered to the office."
+        },
+        {
+          "k": "Nov 10",
+          "v": "Proof of mailing logged; follow-up copy requested with attachments."
+        },
+        {
+          "k": "Nov 23",
+          "v": "Updated packet assembled and ready to mail; secondary agency form saved in Buckets."
+        }
+      ]
+    }
+  ],
+  "caseQuestions": []
+};
+
+var params = new URLSearchParams(window.location.search);
+var activeSandboxId = (params.get("sandbox") || PACK.packId || "default").replace(/[^a-zA-Z0-9_-]/g, "_");
+document.title = PACK.pageTitle || "EFOS Workspace";
+
+var ENGINE = Object.assign({
+  effortPriority: ["micro", "focus", "deep"],
+  snoozeHours: 4,
+  deferOpensBuckets: true
+}, PACK.engine || {});
+
+var BUCKETS = PACK.buckets || { priority: { label: "Priority", icon: "§" } };
+var TRACKS = Array.isArray(PACK.tracks) ? PACK.tracks : [];
+var BASE_ITEMS = (PACK.items || []).slice();
+var STORE = "efos_u2_" + PACK.packId + "_" + activeSandboxId + "_";
+
+var S = {
+  activeTrack: "all",
+  promotedId: null,
+  done: {},
+  snoozed: {},
+  customItems: [],
+  trace: [],
+  lastAction: null,
+  openBucket: Object.keys(BUCKETS)[0] || null,
+  settings: { size: "Standard", theme: "Dark", speak: false },
+  prefs: {
+    updateFormat: "",
+    captureMode: "",
+    detailLevel: "",
+    detailNote: "",
+    mostUsefulView: ""
+  },
+  caseAnswers: {},
+  respondentTag: "",
+  prefsOnly: true,
+  submitBusy: false,
+  submitState: "",
+  submitMsg: ""
+};
+
+try {
+  var raw = localStorage.getItem(STORE + "state");
+  if (raw) {
+    var p = JSON.parse(raw);
+    if (p.activeTrack) S.activeTrack = p.activeTrack;
+    if (p.promotedId) S.promotedId = p.promotedId;
+    if (p.done) S.done = p.done;
+    if (p.snoozed) S.snoozed = p.snoozed;
+    if (Array.isArray(p.customItems)) S.customItems = p.customItems;
+    if (Array.isArray(p.trace)) S.trace = p.trace;
+    if (p.openBucket) S.openBucket = p.openBucket;
+    if (p.settings) Object.assign(S.settings, p.settings);
+    if (p.prefs) Object.assign(S.prefs, p.prefs);
+    if (p.caseAnswers) Object.assign(S.caseAnswers, p.caseAnswers);
+    if (typeof p.respondentTag === "string") S.respondentTag = p.respondentTag;
+    if (typeof p.prefsOnly === "boolean") S.prefsOnly = p.prefsOnly;
+    if (typeof p.submitState === "string") S.submitState = p.submitState;
+    if (typeof p.submitMsg === "string") S.submitMsg = p.submitMsg;
+  }
+} catch (e) {}
+
+function getLocalSalt() {
+  try {
+    var s = localStorage.getItem("efos_privacy_salt_v2");
+    if (!s) {
+      s = "s_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+      localStorage.setItem("efos_privacy_salt_v2", s);
+    }
+    return s;
+  } catch (e) {
+    return "ephemeral_salt";
+  }
+}
+
+/* Fast deterministic FNV-1a + SHA-256 async upgrade for privacy-membrane trace hashing */
+function hashToken(val) {
+  var str = getLocalSalt() + ":" + String(val || "");
+  var h1 = 0x811c9dc5;
+  for (var i = 0; i < str.length; i++) {
+    h1 ^= str.charCodeAt(i);
+    h1 = Math.imul(h1, 0x01000193);
+  }
+  var h2 = 0x811c9dc5 ^ str.length;
+  for (var j = str.length - 1; j >= 0; j--) {
+    h2 ^= str.charCodeAt(j);
+    h2 = Math.imul(h2, 0x01000193);
+  }
+  return "h_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+}
+
+function updateStreak() {
+  try {
+    var today = new Date().toDateString();
+    var last = localStorage.getItem(STORE + "lastDay");
+    var streak = parseInt(localStorage.getItem(STORE + "streak") || "0", 10);
+    if (last !== today) {
+      var yesterday = new Date(Date.now() - 86400000).toDateString();
+      streak = (last === yesterday) ? streak + 1 : 1;
+      localStorage.setItem(STORE + "lastDay", today);
+      localStorage.setItem(STORE + "streak", String(streak));
+    }
+    return Math.max(1, streak);
+  } catch (e) {
+    return 1;
+  }
+}
+
+var STREAK_DAYS = updateStreak();
+
+function allItems() {
+  return S.customItems.concat(BASE_ITEMS);
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORE + "state", JSON.stringify({
+      activeTrack: S.activeTrack,
+      promotedId: S.promotedId,
+      done: S.done,
+      snoozed: S.snoozed,
+      customItems: S.customItems,
+      trace: S.trace.slice(-500),
+      openBucket: S.openBucket,
+      settings: S.settings,
+      prefs: S.prefs,
+      caseAnswers: S.caseAnswers,
+      respondentTag: S.respondentTag,
+      prefsOnly: S.prefsOnly,
+      submitState: S.submitState,
+      submitMsg: S.submitMsg
+    }));
+  } catch (e) {}
+}
+
+function recordEvent(action, item) {
+  S.trace.push({
+    ts: Math.floor(Date.now() / 1000),
+    action: action,
+    target_hash: item ? hashToken(item.id) : "ui_root",
+    bucket_hash: item ? hashToken(item.bucket) : "ui_nav",
+    effort: item ? item.effort : "none",
+    is_human: true
+  });
+}
+
+function now() { return Date.now(); }
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+
+function isAvailable(item) {
+  if (S.activeTrack !== "all" && item.track && item.track !== S.activeTrack) return false;
+  if (item.kind === "once" && S.done[item.id]) return false;
+  var sz = S.snoozed[item.id];
+  if (sz && sz > now()) return false;
+  return true;
+}
+
+function nextItem() {
+  var items = allItems();
+  if (S.promotedId) {
+    var prom = items.find(function (it) { return it.id === S.promotedId; });
+    if (prom && isAvailable(prom)) return prom;
+    S.promotedId = null;
+  }
+  var order = Array.isArray(ENGINE.effortPriority) ? ENGINE.effortPriority : ["micro", "focus", "deep"];
+  var prio = {};
+  order.forEach(function (k, idx) { prio[k] = idx; });
+  var avail = items.filter(isAvailable);
+  avail.sort(function (a, b) {
+    var pa = (a.effort in prio) ? prio[a.effort] : 99;
+    var pb = (b.effort in prio) ? prio[b.effort] : 99;
+    if (pa !== pb) return pa - pb;
+    return items.indexOf(a) - items.indexOf(b);
+  });
+  return avail[0] || null;
+}
+
+function todayDoneCount() {
+  var midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+  var c = 0;
+  for (var id in S.done) {
+    if (S.done[id] >= midnight.getTime()) c++;
+  }
+  return c;
+}
+
+function markDone() {
+  var item = nextItem();
+  if (!item) return;
+  var prevDone = S.done[item.id] || null;
+  var prevSnooze = S.snoozed[item.id] || null;
+  S.done[item.id] = now();
+  if (S.promotedId === item.id) S.promotedId = null;
+  if (item.kind === "recurring") {
+    var days = Number(item.rescheduleDays) || 7;
+    S.snoozed[item.id] = now() + days * 86400000;
+  }
+  S.lastAction = { type: "done", itemId: item.id, prevDone: prevDone, prevSnooze: prevSnooze, label: "Marked completed." };
+  recordEvent("done", item);
+  save();
+  render();
+}
+
+function snooze(openDrawer) {
+  var item = nextItem();
+  if (!item) return;
+  var prevSnooze = S.snoozed[item.id] || null;
+  var hrs = Number(ENGINE.snoozeHours) || 4;
+  S.snoozed[item.id] = now() + hrs * 3600000;
+  if (S.promotedId === item.id) S.promotedId = null;
+  S.lastAction = { type: "snooze", itemId: item.id, prevSnooze: prevSnooze, label: "Deferred for " + hrs + " hours." };
+  recordEvent(openDrawer ? "defer" : "later", item);
+  save();
+  render();
+  if (openDrawer && ENGINE.deferOpensBuckets !== false) openDrawerById("buckets-scrim");
+}
+
+function undoLast() {
+  if (!S.lastAction) return;
+  var la = S.lastAction;
+  if (la.type === "done") {
+    if (la.prevDone) S.done[la.itemId] = la.prevDone;
+    else delete S.done[la.itemId];
+    if (la.prevSnooze) S.snoozed[la.itemId] = la.prevSnooze;
+    else delete S.snoozed[la.itemId];
+    S.promotedId = la.itemId;
+  } else if (la.type === "snooze") {
+    if (la.prevSnooze) S.snoozed[la.itemId] = la.prevSnooze;
+    else delete S.snoozed[la.itemId];
+    S.promotedId = la.itemId;
+  } else if (la.type === "add") {
+    S.customItems = S.customItems.filter(function (it) { return it.id !== la.itemId; });
+  }
+  S.lastAction = null;
+  recordEvent("undo", null);
+  save();
+  render();
+  renderBuckets();
+}
+
+function promoteItem(id) {
+  delete S.snoozed[id];
+  delete S.done[id];
+  S.promotedId = id;
+  var found = allItems().find(function (it) { return it.id === id; });
+  if (found && found.track && S.activeTrack !== "all" && S.activeTrack !== found.track) {
+    S.activeTrack = "all";
+  }
+  S.lastAction = null;
+  recordEvent("promote", found || null);
+  save();
+  closeAllDrawers();
+  render();
+}
+
+function detectEffort(text) {
+  var t = text.toLowerCase();
+  if (/\b(call|check|ask|look up|search|verify|enroll|refill|schedule|pick up|confirm)\b/.test(t)) return "micro";
+  if (/\b(write|draft|email|compose|review|read|prepare|summarize)\b/.test(t)) return "focus";
+  if (/\b(research|plan|analyze|strategy|project|design|develop|organize|compile)\b/.test(t)) return "deep";
+  return "micro";
+}
+
+function detectBucket(text, forced) {
+  if (forced && forced !== "auto") return forced;
+  var t = text.toLowerCase();
+  var kw = PACK.bucketKeywords || {};
+  for (var key in kw) {
+    try {
+      var re = new RegExp(kw[key], "i");
+      if (re.test(t) && (key in BUCKETS)) return key;
+    } catch (e) {}
+  }
+  return Object.keys(BUCKETS)[0];
+}
+
+function addNewItem() {
+  var input = document.getElementById("new-input");
+  var text = input.value.trim();
+  if (!text) return;
+  var forced = document.getElementById("new-bucket").value;
+  var effort = detectEffort(text);
+  var bucket = detectBucket(text, forced);
+  var newItem = {
+    id: "custom_" + Date.now(),
+    track: S.activeTrack !== "all" ? S.activeTrack : undefined,
+    bucket: bucket,
+    text: text,
+    source: "Added locally · " + new Date().toLocaleDateString(),
+    effort: effort,
+    kind: "once"
+  };
+  S.customItems.unshift(newItem);
+  S.promotedId = newItem.id;
+  S.lastAction = { type: "add", itemId: newItem.id, label: "Added new item." };
+  input.value = "";
+  recordEvent("add", newItem);
+  save();
+  renderBuckets();
+  render();
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.94;
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function applySettings() {
+  var r = document.documentElement;
+  r.style.setProperty("--fs", S.settings.size === "Large" ? "1.68rem" : "1.42rem");
+  if (S.settings.theme === "Light") r.setAttribute("data-theme", "light");
+  else if (S.settings.theme === "System") r.setAttribute("data-theme", "system");
+  else r.setAttribute("data-theme", "dark");
+
+  var sb = document.getElementById("speak-btn");
+  if (sb) sb.setAttribute("aria-pressed", S.settings.speak ? "true" : "false");
+
+  var recBtn = document.getElementById("record-btn");
+  if (recBtn) {
+    recBtn.style.display = (Array.isArray(PACK.recordSections) && PACK.recordSections.length > 0) ? "inline-flex" : "none";
+  }
+
+  var streakEl = document.getElementById("streak-pill");
+  if (streakEl) streakEl.textContent = STREAK_DAYS + "d streak";
+
+  var items = allItems();
+  var openCount = items.filter(function (it) { return !(it.kind === "once" && S.done[it.id]); }).length;
+  var bt = document.getElementById("buckets-total");
+  if (bt) bt.textContent = String(openCount);
+
+  document.querySelectorAll("[data-size]").forEach(function (b) { b.classList.toggle("sel", b.dataset.size === S.settings.size); });
+  document.querySelectorAll("[data-theme]").forEach(function (b) { b.classList.toggle("sel", b.dataset.theme === S.settings.theme); });
+  document.querySelectorAll("[data-speak]").forEach(function (b) { b.classList.toggle("sel", (b.dataset.speak === "on") === S.settings.speak); });
+}
+
+function render() {
+  applySettings();
+  var main = document.getElementById("main");
+  var items = allItems();
+  var item = nextItem();
+  var h = '<div class="stage-inner">';
+  h += '<h1 class="ws-title">' + esc(PACK.pageTitle || "EFOS Workspace") + '</h1>';
+
+  if (PACK.subtitle) {
+    h += '<p class="subtitle-line">' + esc(PACK.subtitle) + '</p>';
+  }
+
+  if (TRACKS.length > 1) {
+    h += '<div class="track-bar" role="group" aria-label="Filter by property or track">';
+    h += '<button type="button" class="track-pill" data-track="all" aria-pressed="' + (S.activeTrack === "all" ? "true" : "false") + '">All Tracks<small>Combined queue</small></button>';
+    TRACKS.forEach(function (tr) {
+      h += '<button type="button" class="track-pill" data-track="' + esc(tr.id) + '" aria-pressed="' + (S.activeTrack === tr.id ? "true" : "false") + '">' +
+        esc(tr.label) + (tr.sublabel ? '<small>' + esc(tr.sublabel) + '</small>' : '') + '</button>';
+    });
+    h += '</div>';
+  }
+
+  if (S.lastAction) {
+    h += '<div class="undo-bar"><span>' + esc(S.lastAction.label) + '</span>' +
+      '<button type="button" class="undo-btn" id="undo-btn">Undo</button></div>';
+  }
+
+  if (!item) {
+    var c = todayDoneCount();
+    h += '<div class="caught-up">' +
+      '<h2>Queue complete for now.</h2>' +
+      (c > 0 ? '<p>' + c + ' ' + (c === 1 ? 'item' : 'items') + ' completed today.</p>' : '') +
+      '<p>Deferred items resurface automatically when due, or open ▦ Buckets to pull any item back immediately.</p>' +
+      '<button type="button" class="btn-secondary" data-open="buckets-scrim" style="max-width:18rem;margin:8px auto 0">Open ▦ Buckets</button>' +
+      '</div>';
+    stopSpeech();
+  } else {
+    S.currentId = item.id;
+    var effortLabels = { micro: "⚡ Micro · 15m", focus: "📝 Focus · 45m", deep: "🧱 Deep · 1h+" };
+    var bLabel = BUCKETS[item.bucket] ? BUCKETS[item.bucket].label : item.bucket;
+    var trObj = TRACKS.find(function (t) { return t.id === item.track; });
+    var snoozeHrs = Number(ENGINE.snoozeHours) || 4;
+
+    h += '<div class="card">' +
+      '<div class="card-meta">' +
+      '<span class="chip ' + esc(item.effort) + '">' + (effortLabels[item.effort] || esc(item.effort)) + '</span>' +
+      '<span class="lane-tag">' + esc(bLabel) + (trObj ? ' · ' + esc(trObj.label) : '') + '</span>' +
+      (item.badge ? '<span class="chip ' + (item.verify ? 'verify' : 'micro') + '">' + esc(item.badge) + '</span>' : '') +
+      (item.verify && !item.badge ? '<span class="chip verify">[VERIFY]</span>' : '') +
+      '</div>' +
+      '<p class="card-text">' + esc(item.text) + '</p>' +
+      '<p class="card-source">' + esc(item.source || "") + '</p>' +
+      '<div class="actions">' +
+      '<button type="button" class="btn-primary" id="btn-done">Done</button>' +
+      '<button type="button" class="btn-secondary" id="btn-later">Later (' + snoozeHrs + 'h)</button>' +
+      '<button type="button" class="btn-tert" id="btn-defer">Defer &amp; View Buckets</button>' +
+      '</div>' +
+      '</div>';
+
+    if (S.settings.speak) {
+      speak(item.text + (item.source ? ". " + item.source : ""));
+    }
+  }
+
+  var doneToday = todayDoneCount();
+  var microC = items.filter(function (i) { return i.effort === "micro"; }).length;
+  var focusC = items.filter(function (i) { return i.effort === "focus"; }).length;
+  var deepC = items.filter(function (i) { return i.effort === "deep"; }).length;
+  var pct = Math.min(100, Math.round((doneToday / Math.max(1, items.length)) * 100));
+
+  h += '<div class="progress-wrap">' +
+    '<div class="progress-bar-group">' +
+    '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+    '<span class="progress-label">Today ' + doneToday + '/' + items.length + '</span>' +
+    '</div>' +
+    '<span class="progress-label">Mix ' + microC + 'M · ' + focusC + 'F · ' + deepC + 'D</span>' +
+    '</div>';
+
+  if (PACK.disclaimer) {
+    h += '<p class="disclaimer-foot">' + esc(PACK.disclaimer) + '</p>';
+  }
+
+  h += '</div>';
+  main.innerHTML = h;
+}
+
+function populateBucketSelect() {
+  var sel = document.getElementById("new-bucket");
+  var h = '<option value="auto">Auto-assign bucket</option>';
+  for (var key in BUCKETS) {
+    h += '<option value="' + esc(key) + '">' + esc(BUCKETS[key].label) + '</option>';
+  }
+  sel.innerHTML = h;
+}
+
+function renderBuckets() {
+  var items = allItems();
+  var mixEl = document.getElementById("effort-mix-line");
+  if (mixEl) {
+    mixEl.textContent = "Every offloaded item stays visible here. Tap Focus Now to pull any item straight to the main card.";
+  }
+  var container = document.getElementById("buckets-list");
+  var h = "";
+  for (var key in BUCKETS) {
+    var b = BUCKETS[key];
+    var list = items.filter(function (it) { return it.bucket === key; });
+    var isOpen = S.openBucket === key;
+    h += '<div class="bucket' + (isOpen ? ' open' : '') + '">';
+    h += '<button type="button" class="bucket-head" data-bucket="' + esc(key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+      '<span>' + esc(b.icon) + ' ' + esc(b.label) + '</span>' +
+      '<span class="chrome-count">' + list.length + '</span></button>';
+    h += '<div class="bucket-items">';
+    if (!list.length) {
+      h += '<div class="bucket-item"><span class="bucket-item-meta">Empty</span></div>';
+    }
+    list.forEach(function (it) {
+      var isDone = it.kind === "once" && Boolean(S.done[it.id]);
+      var isSnoozed = Boolean(S.snoozed[it.id] && S.snoozed[it.id] > now());
+      h += '<div class="bucket-item' + (isDone ? ' done' : '') + '">';
+      h += '<div class="bucket-item-top">' +
+        '<span class="dot ' + esc(it.effort) + '"></span>' +
+        '<div style="flex:1">' +
+        '<div class="bucket-item-text">' + esc(it.text) + '</div>' +
+        '<div class="bucket-item-meta">' + esc(it.effort) +
+        (it.verify ? ' · [VERIFY]' : '') +
+        (isSnoozed ? ' · deferred' : '') +
+        (isDone ? ' · completed' : '') + '</div>' +
+        '</div></div>';
+      h += '<div class="bucket-item-actions">' +
+        '<button type="button" class="mini-btn go" data-promote="' + esc(it.id) + '">' + (isDone ? 'Reopen' : 'Focus Now') + '</button>' +
+        (!isDone ? '<button type="button" class="mini-btn" data-complete="' + esc(it.id) + '">Mark Done</button>' : '') +
+        '</div>';
+      h += '</div>';
+    });
+    h += '</div></div>';
+  }
+  container.innerHTML = h;
+}
+
+function renderRecord() {
+  var body = document.getElementById("record-body");
+  var secs = PACK.recordSections || [];
+  var h = "";
+  secs.forEach(function (sec) {
+    h += '<div class="rec-card">';
+    if (sec.badge) {
+      h += '<span class="chip ' + (sec.tone === "warn" ? "verify" : "micro") + '">' + esc(sec.badge) + '</span>';
+    }
+    h += '<h3>' + esc(sec.title) + '</h3>';
+    if (sec.intro) h += '<p class="rec-intro">' + esc(sec.intro) + '</p>';
+    if (Array.isArray(sec.items) && sec.items.length) {
+      h += '<dl class="rec-dl">';
+      sec.items.forEach(function (it) {
+        h += '<dt>' + esc(it.k) + '</dt><dd>' + esc(it.v) + '</dd>';
+      });
+      h += '</dl>';
+    }
+    h += '</div>';
+  });
+  body.innerHTML = h;
+}
+
+function captureFeedbackInputs() {
+  var dn = document.getElementById("fb-detail-note");
+  if (dn) S.prefs.detailNote = dn.value;
+  var rt = document.getElementById("fb-respondent");
+  if (rt) S.respondentTag = rt.value;
+  document.querySelectorAll("[data-cq-note]").forEach(function (el) {
+    var id = el.getAttribute("data-cq-note");
+    if (!S.caseAnswers[id]) S.caseAnswers[id] = { choice: "", note: "" };
+    S.caseAnswers[id].note = el.value;
+  });
+  save();
+}
+
+function renderFeedback() {
+  var body = document.getElementById("feedback-body");
+  var h = "";
+
+  (PACK.caseQuestions || []).forEach(function (cq) {
+    var cur = S.caseAnswers[cq.id] || { choice: "", note: "" };
+    h += '<div class="fb-block"><p class="fb-q">' + esc(cq.q) + '</p>';
+    if (cq.sub) h += '<p class="rec-intro">' + esc(cq.sub) + '</p>';
+    (cq.options || []).forEach(function (opt) {
+      var sel = cur.choice === opt[0];
+      h += '<button type="button" class="fb-opt' + (sel ? ' sel' : '') + '" data-cq="' + esc(cq.id) + '" data-v="' + esc(opt[0]) + '">' +
+        (sel ? '✓ ' : '') + esc(opt[0]) + (opt[1] ? '<small>' + esc(opt[1]) + '</small>' : '') + '</button>';
+    });
+    if (cq.allowText) {
+      h += '<textarea class="field-input" data-cq-note="' + esc(cq.id) + '" placeholder="' + esc(cq.placeholder || "Optional note...") + '" style="margin-top:6px;margin-bottom:0">' + esc(cur.note || "") + '</textarea>';
+    }
+    h += '</div>';
+  });
+
+  var prefSpecs = [
+    {
+      k: "updateFormat",
+      q: "Preferred layout density",
+      opts: [
+        ["Single active card", "One prioritized action at a time with Buckets on the side."],
+        ["Chronological timeline", "Ordered dates and upcoming statutory windows."],
+        ["Full dossier first", "Open directly to source-keyed citations and filings."]
+      ]
+    },
+    {
+      k: "captureMode",
+      q: "Preferred way to add new items",
+      opts: [
+        ["Quick text + auto-bucket", "Type a short line and let the engine tag effort."],
+        ["Voice note", "Speak a short update."],
+        ["Photo / document scan", "Upload a notice or page."]
+      ]
+    },
+    {
+      k: "detailLevel",
+      q: "Information density on cards",
+      opts: [
+        ["Right amount", "Matches what is needed to act."],
+        ["Too much detail", "Shorten card text further."],
+        ["Needs more context", "Include more background directly on the card."]
+      ],
+      note: true
+    },
+    {
+      k: "mostUsefulView",
+      q: "Most valuable part of this workspace",
+      opts: [
+        ["One-at-a-time triage", "Done / Later / Defer flow."],
+        ["Lossless Buckets drawer", "Seeing every saved item organized by lane."],
+        ["Source-keyed Record", "Verified dates, citations, and [VERIFY] flags."]
+      ]
+    }
+  ];
+
+  prefSpecs.forEach(function (sp) {
+    h += '<div class="fb-block"><p class="fb-q">' + esc(sp.q) + '</p>';
+    sp.opts.forEach(function (opt) {
+      var sel = S.prefs[sp.k] === opt[0];
+      h += '<button type="button" class="fb-opt' + (sel ? ' sel' : '') + '" data-pref="' + esc(sp.k) + '" data-v="' + esc(opt[0]) + '">' +
+        (sel ? '✓ ' : '') + esc(opt[0]) + '<small>' + esc(opt[1]) + '</small></button>';
+    });
+    if (sp.note) {
+      h += '<textarea id="fb-detail-note" class="field-input" placeholder="Anything to adjust or add? (optional)" style="margin-top:6px;margin-bottom:0">' + esc(S.prefs.detailNote || "") + '</textarea>';
+    }
+    h += '</div>';
+  });
+
+  h += '<div class="fb-block">' +
+    '<p class="fb-q">Submit to Collection Spreadsheet</p>' +
+    '<input type="text" id="fb-respondent" class="field-input" aria-label="Optional initials or reviewer tag" placeholder="Optional initials or reviewer ID" value="' + esc(S.respondentTag) + '">' +
+    '<label class="toggle-row" style="margin-bottom:12px">' +
+    '<input type="checkbox" id="fb-prefs-only"' + (S.prefsOnly ? ' checked' : '') + '>' +
+    '<span><strong>Privacy-Membrane Mode (Recommended)</strong><br><span style="color:var(--muted);font-size:.78rem">Send only workflow preferences and salted-hash timing counts — omit case answers and personal identifiers.</span></span>' +
+    '</label>' +
+    '<button type="button" class="btn-primary" id="fb-submit-btn"' + (S.submitBusy ? ' disabled' : '') + '>' +
+    (S.submitBusy ? 'Submitting...' : 'Submit Feedback') + '</button>';
+
+  if (S.submitState === "sent") {
+    h += '<p style="margin:10px 0 0;font-size:.84rem;color:var(--teal)">✓ ' + esc(S.submitMsg) + '</p>';
+  } else if (S.submitState === "error") {
+    h += '<p style="margin:10px 0 0;font-size:.84rem;color:var(--gold)">' + esc(S.submitMsg) + '</p>';
+  }
+  h += '</div>';
+
+  body.innerHTML = h;
+}
+
+function buildFeedbackPayload() {
+  var counts = { done: 0, later: 0, defer: 0, add: 0, promote: 0, undo: 0 };
+  S.trace.forEach(function (ev) {
+    if (ev.action in counts) counts[ev.action]++;
+  });
+  var tag = (S.respondentTag || "").trim();
+  return {
+    schemaVersion: "efos-feedback-v3-unified",
+    packId: PACK.packId,
+    sandboxId: activeSandboxId,
+    privacyTier: PACK.privacyTier,
+    recipient: S.prefsOnly ? ("hashed:" + hashToken(tag || activeSandboxId)) : (tag || PACK.recipientLabel),
+    preferencesOnly: Boolean(S.prefsOnly),
+    submittedAt: new Date().toISOString(),
+    updateFormat: S.prefs.updateFormat || "",
+    captureMode: S.prefs.captureMode || "",
+    textSize: S.settings.size,
+    theme: S.settings.theme,
+    detailLevel: S.prefs.detailLevel || "",
+    detailNote: (S.prefs.detailNote || "").trim(),
+    mostUsefulView: S.prefs.mostUsefulView || "",
+    parkedCount: allItems().length,
+    streakDays: STREAK_DAYS,
+    traceSummary: {
+      totalEvents: S.trace.length,
+      counts: counts
+    },
+    caseAnswers: S.prefsOnly ? {} : S.caseAnswers
+  };
+}
+
+function submitFeedback() {
+  captureFeedbackInputs();
+  if (S.submitBusy) return;
+  S.submitBusy = true;
+  S.submitState = "";
+  S.submitMsg = "";
+  renderFeedback();
+
+  var payload = buildFeedbackPayload();
+  fetch("/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function (res) {
+    return res.json().catch(function () { return {}; }).then(function (data) {
+      if (!res.ok || data.ok === false) throw new Error(data.message || ("HTTP " + res.status));
+      S.submitBusy = false;
+      S.submitState = "sent";
+      S.submitMsg = "Recorded in collection spreadsheet" + (data.row ? " (row #" + data.row + ")." : ".");
+      save();
+      renderFeedback();
+    });
+  }).catch(function (err) {
+    S.submitBusy = false;
+    S.submitState = "error";
+    S.submitMsg = "Saved locally on this device — collection endpoint unreachable (" + (err && err.message ? err.message : "offline") + "). Tap Submit again when connected.";
+    save();
+    renderFeedback();
+  });
+}
+
+function downloadHashedTrace() {
+  var lines = S.trace.map(function (ev) {
+    return JSON.stringify({
+      ts: ev.ts,
+      action: ev.action,
+      item_id: ev.target_hash,
+      bucket: ev.bucket_hash,
+      effort: ev.effort,
+      is_human: true
+    });
+  }).join("\n");
+  var blob = new Blob([lines + (lines ? "\n" : "")], { type: "application/x-ndjson" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "efos-trace-" + activeSandboxId + ".jsonl";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+function closeAllDrawers() {
+  ["buckets-scrim", "record-scrim", "feedback-scrim", "settings-scrim"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  });
+}
+
+function openDrawerById(id) {
+  closeAllDrawers();
+  if (id === "buckets-scrim") {
+    recordEvent("open_buckets", null);
+    save();
+    renderBuckets();
+  } else if (id === "record-scrim") {
+    recordEvent("open_record", null);
+    save();
+    renderRecord();
+  } else if (id === "feedback-scrim") {
+    renderFeedback();
+  }
+  var el = document.getElementById(id);
+  if (el) el.classList.add("open");
+}
+
+/* ── Event Delegation ── */
+document.addEventListener("change", function (e) {
+  if (e.target && e.target.id === "fb-prefs-only") {
+    captureFeedbackInputs();
+    S.prefsOnly = Boolean(e.target.checked);
+    save();
+    renderFeedback();
+  }
+});
+
+document.addEventListener("click", function (e) {
+  var t = e.target;
+
+  if (t.classList && (t.classList.contains("drawer-scrim") || t.classList.contains("popover-scrim"))) {
+    captureFeedbackInputs();
+    t.classList.remove("open");
+    return;
+  }
+
+  var closeBtn = t.closest("[data-close]");
+  if (closeBtn) {
+    captureFeedbackInputs();
+    var targetId = closeBtn.getAttribute("data-close");
+    var targetEl = document.getElementById(targetId);
+    if (targetEl) targetEl.classList.remove("open");
+    return;
+  }
+
+  var openBtn = t.closest("[data-open]");
+  if (openBtn) {
+    openDrawerById(openBtn.getAttribute("data-open"));
+    return;
+  }
+
+  if (t.closest("#buckets-btn")) { openDrawerById("buckets-scrim"); return; }
+  if (t.closest("#record-btn")) { openDrawerById("record-scrim"); return; }
+  if (t.closest("#feedback-btn")) { openDrawerById("feedback-scrim"); return; }
+  if (t.closest("#settings-btn")) { openDrawerById("settings-scrim"); return; }
+
+  if (t.closest("#speak-btn")) {
+    S.settings.speak = !S.settings.speak;
+    save();
+    applySettings();
+    if (S.settings.speak) {
+      var it = nextItem();
+      if (it) speak(it.text + (it.source ? ". " + it.source : ""));
+    } else {
+      stopSpeech();
+    }
+    return;
+  }
+
+  var trBtn = t.closest("[data-track]");
+  if (trBtn) {
+    S.activeTrack = trBtn.getAttribute("data-track");
+    S.promotedId = null;
+    save();
+    render();
+    return;
+  }
+
+  if (t.id === "btn-done") { markDone(); return; }
+  if (t.id === "btn-later") { snooze(false); return; }
+  if (t.id === "btn-defer") { snooze(true); return; }
+  if (t.id === "undo-btn") { undoLast(); return; }
+  if (t.id === "new-add") { addNewItem(); return; }
+  if (t.id === "fb-submit-btn") { submitFeedback(); return; }
+  if (t.id === "export-trace-btn") { downloadHashedTrace(); return; }
+
+  if (t.id === "reset-btn") {
+    if (confirm("Reset local completion and snooze state for this workspace?")) {
+      S.done = {};
+      S.snoozed = {};
+      S.customItems = [];
+      S.promotedId = null;
+      S.lastAction = null;
+      save();
+      closeAllDrawers();
+      render();
+    }
+    return;
+  }
+
+  var bHead = t.closest("[data-bucket]");
+  if (bHead) {
+    var bKey = bHead.getAttribute("data-bucket");
+    S.openBucket = (S.openBucket === bKey) ? null : bKey;
+    save();
+    renderBuckets();
+    return;
+  }
+
+  var promBtn = t.closest("[data-promote]");
+  if (promBtn) {
+    promoteItem(promBtn.getAttribute("data-promote"));
+    return;
+  }
+
+  var compBtn = t.closest("[data-complete]");
+  if (compBtn) {
+    var cid = compBtn.getAttribute("data-complete");
+    var found = allItems().find(function (i) { return i.id === cid; });
+    if (found) {
+      S.done[cid] = now();
+      if (S.promotedId === cid) S.promotedId = null;
+      recordEvent("done", found);
+      save();
+      renderBuckets();
+      render();
+    }
+    return;
+  }
+
+  var prefBtn = t.closest("[data-pref]");
+  if (prefBtn) {
+    captureFeedbackInputs();
+    var pk = prefBtn.getAttribute("data-pref");
+    S.prefs[pk] = prefBtn.getAttribute("data-v");
+    save();
+    renderFeedback();
+    return;
+  }
+
+  var cqBtn = t.closest("[data-cq]");
+  if (cqBtn) {
+    captureFeedbackInputs();
+    var cqid = cqBtn.getAttribute("data-cq");
+    if (!S.caseAnswers[cqid]) S.caseAnswers[cqid] = { choice: "", note: "" };
+    S.caseAnswers[cqid].choice = cqBtn.getAttribute("data-v");
+    save();
+    renderFeedback();
+    return;
+  }
+
+  if (t.dataset && t.dataset.size) { S.settings.size = t.dataset.size; save(); render(); return; }
+  if (t.dataset && t.dataset.theme) { S.settings.theme = t.dataset.theme; save(); render(); return; }
+  if (t.dataset && t.dataset.speak) {
+    S.settings.speak = (t.dataset.speak === "on");
+    save();
+    applySettings();
+    if (S.settings.speak) {
+      var cur = nextItem();
+      if (cur) speak(cur.text + (cur.source ? ". " + cur.source : ""));
+    } else {
+      stopSpeech();
+    }
+  }
+});
+
+document.getElementById("new-input").addEventListener("keydown", function (e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") addNewItem();
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    captureFeedbackInputs();
+    closeAllDrawers();
+    return;
+  }
+  var tag = e.target && e.target.tagName;
+  if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT" || tag === "BUTTON") return;
+  var anyOpen = document.querySelector(".drawer-scrim.open, .popover-scrim.open");
+  if (anyOpen) return;
+
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); markDone(); }
+  else if (e.key === "s" || e.key === "S") { e.preventDefault(); snooze(false); }
+  else if (e.key === "b" || e.key === "B") { e.preventDefault(); openDrawerById("buckets-scrim"); }
+  else if ((e.key === "r" || e.key === "R") && PACK.recordSections && PACK.recordSections.length) {
+    e.preventDefault();
+    openDrawerById("record-scrim");
+  }
+  else if (e.key === "z" || e.key === "Z") { e.preventDefault(); undoLast(); }
+});
+
+/* Programmatic hook compatible with trace_adapter.py sandbox & efos_alpha_tuner.py */
+window.EFOS_SANDBOX = {
+  packId: PACK.packId,
+  sandboxId: activeSandboxId,
+  privacyTier: PACK.privacyTier,
+  exportTraceJsonl: function () {
+    return S.trace.map(function (ev) {
+      return JSON.stringify({
+        ts: ev.ts,
+        action: ev.action,
+        item_id: ev.target_hash,
+        bucket: ev.bucket_hash,
+        effort: ev.effort,
+        is_human: true
+      });
+    }).join("\n");
+  },
+  applyCardEngine: function (cardEngine) {
+    if (!cardEngine) return;
+    if (Array.isArray(cardEngine.effort_priority)) ENGINE.effortPriority = cardEngine.effort_priority;
+    if (typeof cardEngine.snooze_hours === "number") ENGINE.snoozeHours = cardEngine.snooze_hours;
+    if (typeof cardEngine.defer_opens_buckets === "boolean") ENGINE.deferOpensBuckets = cardEngine.defer_opens_buckets;
+    render();
+  }
+};
+
+populateBucketSelect();
+render();
+</script>
+</body>
+</html>

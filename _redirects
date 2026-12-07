@@ -17,3 +17,7 @@
 /presentation.html                     / 404
 /presentation_making_complexity_legible.html / 404
 /radar.html                            / 404
+
+# Public Sanitized Workspace Demos
+/demo/workspace                        /demo-workspace.html      200
+/demo/patricia                         /demo-patricia.html       200

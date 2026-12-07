@@ -18,4 +18,4 @@ jobs:
       - name: Install audit tooling
         run: npm install --no-save jsdom axe-core
       - name: Audit static pages (axe-core + link integrity)
-        run: node scripts/usability_audit.mjs index.html rescue.html store.html lab.html citizen-grievance-registry.html cognitive_fragmentation_lab.html schema_canvas.html buttons.html
+        run: node scripts/usability_audit.mjs index.html rescue.html store.html lab.html citizen-grievance-registry.html cognitive_fragmentation_lab.html schema_canvas.html buttons.html demo-workspace.html demo-patricia.html

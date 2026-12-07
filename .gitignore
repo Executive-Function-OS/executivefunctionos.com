@@ -6,3 +6,13 @@ node_modules/
 .vercel/
 .env.local
 
+# Privacy membrane / segregated vault artifacts
+library_data.json
+static_vfs.json
+reports/
+demo-janice*.html
+demo-jake*.html
+demo-burgard*.html
+demo-dysinger*.html
+demo-annika*.html
+
