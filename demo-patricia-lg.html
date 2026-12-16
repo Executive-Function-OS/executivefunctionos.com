@@ -21,16 +21,16 @@
   --brass-bg:rgba(176,141,60,.08);
   --teal:#2DD4BF;
   --teal-ink:#0B1120;
-  --teal-dim:rgba(45,212,191,.22);
-  --teal-bg:rgba(45,212,191,.08);
+  --teal-dim:rgba(45,212,191,.24);
+  --teal-bg:rgba(45,212,191,.09);
   --rose:#FDA4AF;
   --gold:#F59E0B;
-  --gold-bg:rgba(245,158,11,.10);
+  --gold-bg:rgba(245,158,11,.11);
   --line:rgba(176,141,60,.22);
   --font-display:"EB Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --font-body:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-mono:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --fs:1.42rem;
+  --fs:1.4rem;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -47,7 +47,7 @@
   --brass-bg:rgba(153,122,46,.07);
   --teal:#1F5F58;
   --teal-ink:#FFFFFF;
-  --teal-dim:rgba(31,95,88,.22);
+  --teal-dim:rgba(31,95,88,.24);
   --teal-bg:rgba(31,95,88,.08);
   --rose:#BE123C;
   --gold:#92400E;
@@ -67,7 +67,7 @@
     --brass-bg:rgba(153,122,46,.07);
     --teal:#1F5F58;
     --teal-ink:#FFFFFF;
-    --teal-dim:rgba(31,95,88,.22);
+    --teal-dim:rgba(31,95,88,.24);
     --teal-bg:rgba(31,95,88,.08);
     --rose:#BE123C;
     --gold:#92400E;
@@ -124,10 +124,11 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-vis
   gap:6px;
 }
 .chrome-btn:hover{border-color:var(--brass);background:var(--brass-bg)}
+.chrome-btn.accent{border-color:var(--teal-dim);color:var(--teal);background:var(--teal-bg)}
 .chrome-btn.active,.chrome-btn[aria-pressed="true"]{
   border-color:var(--teal);
-  background:var(--teal-bg);
-  color:var(--teal);
+  background:var(--teal);
+  color:var(--teal-ink);
 }
 .chrome-count{
   font-family:var(--font-mono);
@@ -153,21 +154,13 @@ main{
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:16px 18px 28px;
+  padding:16px 18px 32px;
   overflow-y:auto;
 }
 .stage-inner{
   width:100%;
-  max-width:34rem;
+  max-width:35rem;
   margin:auto 0;
-}
-.subtitle-line{
-  font-family:var(--font-mono);
-  font-size:.73rem;
-  letter-spacing:.03em;
-  color:var(--muted);
-  margin:0 0 12px;
-  text-align:center;
 }
 .ws-title{
   font-family:var(--font-display);
@@ -178,6 +171,14 @@ main{
   color:var(--brass);
   text-align:center;
   margin:0 0 4px;
+}
+.subtitle-line{
+  font-family:var(--font-mono);
+  font-size:.73rem;
+  letter-spacing:.03em;
+  color:var(--muted);
+  margin:0 0 12px;
+  text-align:center;
 }
 
 /* ── Optional Multi-Track Scope Bar ── */
@@ -249,8 +250,11 @@ main{
   background:var(--card);
   border:3px double var(--brass);
   border-radius:6px;
-  padding:clamp(22px,5vw,36px);
+  padding:clamp(20px,5vw,34px);
   box-shadow:0 16px 44px -16px rgba(0,0,0,.42);
+}
+.card.working{
+  border-color:var(--teal);
 }
 :root[data-theme="light"] .card{
   box-shadow:0 8px 28px -12px rgba(31,42,39,.10);
@@ -259,12 +263,12 @@ main{
   display:flex;
   align-items:center;
   gap:8px;
-  margin-bottom:16px;
+  margin-bottom:14px;
   flex-wrap:wrap;
 }
 .chip{
   font-family:var(--font-mono);
-  font-size:.7rem;
+  font-size:.69rem;
   font-weight:600;
   letter-spacing:.05em;
   text-transform:uppercase;
@@ -276,6 +280,7 @@ main{
 .chip.focus{color:var(--gold);border-color:rgba(245,158,11,.35);background:var(--gold-bg)}
 .chip.deep{color:var(--rose);border-color:rgba(253,164,175,.35);background:rgba(253,164,175,.08)}
 .chip.verify{color:var(--gold);border-color:var(--gold);background:var(--gold-bg)}
+.chip.progress{color:var(--teal);border-color:var(--teal);background:var(--teal-bg)}
 .lane-tag{
   font-family:var(--font-mono);
   font-size:.7rem;
@@ -286,31 +291,189 @@ main{
 .card-text{
   font-family:var(--font-display);
   font-size:var(--fs);
-  line-height:1.58;
+  line-height:1.55;
   color:var(--ink);
-  margin:0 0 20px;
+  margin:0 0 16px;
   font-weight:400;
+}
+.resume-preview{
+  background:var(--card-raised);
+  border-left:3px solid var(--teal);
+  border-radius:4px;
+  padding:10px 13px;
+  margin:0 0 16px;
+  font-size:.86rem;
+}
+.resume-preview strong{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:3px;
 }
 .card-source{
   font-family:var(--font-mono);
-  font-size:.73rem;
+  font-size:.72rem;
   letter-spacing:.02em;
   color:var(--muted);
   line-height:1.5;
-  margin:0 0 24px;
-  padding-top:14px;
+  margin:0 0 20px;
+  padding-top:12px;
   border-top:1px solid var(--line);
 }
+
+/* ── Expandable In-Card Workbench ── */
+.workbench{
+  margin:0 0 20px;
+  padding:16px;
+  background:var(--card-raised);
+  border:1px solid var(--teal-dim);
+  border-radius:6px;
+}
+.wb-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.wb-timer{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  color:var(--ink);
+}
+.wb-timer-btn{
+  min-height:34px;
+  padding:4px 10px;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  color:var(--teal);
+  background:var(--teal-bg);
+  border:1px solid var(--teal-dim);
+  border-radius:4px;
+  cursor:pointer;
+}
+.wb-saved{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  color:var(--muted);
+}
+.wb-section-label{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--brass);
+  display:block;
+  margin:0 0 8px;
+}
+.step-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 12px;
+}
+.step-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:8px 10px;
+  margin-bottom:6px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:5px;
+  cursor:pointer;
+  font-size:.88rem;
+  line-height:1.45;
+}
+.step-row input{
+  width:20px;
+  height:20px;
+  margin-top:2px;
+  accent-color:var(--teal);
+  flex-shrink:0;
+}
+.step-row.checked span{
+  text-decoration:line-through;
+  color:var(--muted);
+}
+.step-add-row{
+  display:flex;
+  gap:8px;
+  margin-bottom:16px;
+}
+.step-add-row input{
+  flex:1;
+  min-height:42px;
+  padding:8px 11px;
+  font-family:var(--font-body);
+  font-size:.85rem;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+.step-add-btn{
+  min-height:42px;
+  padding:8px 13px;
+  font-family:var(--font-body);
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--brass);
+  border-radius:5px;
+  cursor:pointer;
+}
+.wb-notes{
+  width:100%;
+  min-height:108px;
+  padding:11px 12px;
+  font-family:var(--font-body);
+  font-size:.9rem;
+  line-height:1.5;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:5px;
+  resize:vertical;
+  margin-bottom:10px;
+}
+.wb-next-input{
+  width:100%;
+  min-height:42px;
+  padding:8px 12px;
+  font-family:var(--font-body);
+  font-size:.86rem;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
 .actions{
   display:flex;
   flex-direction:column;
   gap:10px;
 }
+.actions-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.actions-row > button{flex:1;min-width:140px}
 .btn-primary{
   min-height:54px;
   width:100%;
   font-family:var(--font-body);
-  font-size:.98rem;
+  font-size:.96rem;
   font-weight:600;
   color:var(--teal-ink);
   background:var(--teal);
@@ -320,11 +483,24 @@ main{
 }
 .btn-primary:hover{filter:brightness(1.07)}
 .btn-primary:disabled{opacity:.6;cursor:wait}
+.btn-work{
+  min-height:52px;
+  width:100%;
+  font-family:var(--font-body);
+  font-size:.94rem;
+  font-weight:600;
+  color:var(--teal);
+  background:var(--teal-bg);
+  border:1px solid var(--teal);
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn-work:hover{background:var(--teal-dim)}
 .btn-secondary{
   min-height:50px;
   width:100%;
   font-family:var(--font-body);
-  font-size:.9rem;
+  font-size:.88rem;
   font-weight:500;
   color:var(--ink);
   background:var(--card-raised);
@@ -334,10 +510,10 @@ main{
 }
 .btn-secondary:hover{border-color:var(--brass);background:var(--brass-bg)}
 .btn-tert{
-  min-height:48px;
+  min-height:46px;
   width:100%;
   font-family:var(--font-body);
-  font-size:.86rem;
+  font-size:.85rem;
   font-weight:500;
   color:var(--muted);
   background:transparent;
@@ -408,7 +584,7 @@ main{
   margin:0 0 14px;
 }
 
-/* ── Slide-Over Drawers (Buckets, Record, Feedback) ── */
+/* ── Slide-Over Drawers ── */
 .drawer-scrim{
   display:none;
   position:fixed;
@@ -418,7 +594,7 @@ main{
 }
 .drawer-scrim.open{display:flex;justify-content:flex-end}
 .drawer-panel{
-  width:min(94vw, 440px);
+  width:min(94vw, 450px);
   height:100%;
   background:var(--card);
   border-left:1px solid var(--brass);
@@ -495,7 +671,7 @@ main{
   flex-direction:column;
   gap:8px;
 }
-.bucket-item.done{opacity:.5}
+.bucket-item.done{opacity:.55}
 .bucket-item.done .bucket-item-text{text-decoration:line-through}
 .bucket-item-top{
   display:flex;
@@ -515,17 +691,26 @@ main{
   color:var(--muted);
   text-transform:uppercase;
   letter-spacing:.04em;
+  margin-top:2px;
+}
+.bucket-note-snippet{
+  font-size:.78rem;
+  color:var(--teal);
+  margin-top:4px;
+  padding-left:8px;
+  border-left:2px solid var(--teal-dim);
 }
 .bucket-item-actions{
   display:flex;
   gap:8px;
   padding-left:18px;
+  flex-wrap:wrap;
 }
 .mini-btn{
-  min-height:38px;
+  min-height:36px;
   padding:5px 11px;
   font-family:var(--font-body);
-  font-size:.78rem;
+  font-size:.77rem;
   font-weight:600;
   border-radius:5px;
   border:1px solid var(--line);
@@ -534,13 +719,10 @@ main{
   cursor:pointer;
 }
 .mini-btn.go{border-color:var(--teal);color:var(--teal);background:var(--teal-bg)}
+.mini-btn.danger{color:var(--rose);border-color:rgba(253,164,175,.3)}
 .mini-btn:hover{border-color:var(--brass)}
 
-/* ── Quick Capture in Buckets ── */
-.capture-box{
-  padding-top:10px;
-  border-top:1px solid var(--line);
-}
+/* ── Live Auto-Routing Quick Capture ── */
 .field-input{
   width:100%;
   font-family:var(--font-body);
@@ -550,32 +732,43 @@ main{
   background:var(--card-raised);
   border:1px solid var(--line);
   border-radius:6px;
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
-textarea.field-input{min-height:82px;resize:vertical}
-.capture-row{display:flex;gap:8px}
-.capture-row select{
+textarea.field-input{min-height:92px;resize:vertical}
+.auto-preview-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  margin-bottom:10px;
+  background:var(--card-raised);
+  border:1px dashed var(--brass-dim);
+  border-radius:6px;
+  flex-wrap:wrap;
+}
+.auto-preview-label{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  color:var(--teal);
+}
+.capture-controls{
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+.capture-controls select{
   flex:1;
+  min-width:130px;
   min-height:46px;
   font-family:var(--font-body);
-  font-size:.85rem;
+  font-size:.84rem;
   padding:8px 10px;
   color:var(--ink);
   background:var(--card-raised);
   border:1px solid var(--line);
   border-radius:6px;
-}
-.capture-add{
-  min-height:46px;
-  padding:8px 18px;
-  font-family:var(--font-body);
-  font-size:.86rem;
-  font-weight:600;
-  background:var(--teal);
-  color:var(--teal-ink);
-  border:none;
-  border-radius:6px;
-  cursor:pointer;
 }
 
 /* ── Record Dossier Cards ── */
@@ -731,9 +924,9 @@ textarea.field-input{min-height:82px;resize:vertical}
 .link-btn:hover{color:var(--rose)}
 
 @media (max-width:480px){
-  :root{--fs:1.25rem}
+  :root{--fs:1.24rem}
   .chrome{padding:8px 10px}
-  .chrome-btn{padding:7px 10px;font-size:.78rem}
+  .chrome-btn{padding:7px 9px;font-size:.77rem}
   .streak-pill{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -749,6 +942,7 @@ textarea.field-input{min-height:82px;resize:vertical}
       <span>▦ Buckets</span>
       <span class="chrome-count" id="buckets-total">0</span>
     </button>
+    <button type="button" class="chrome-btn accent" id="add-btn" aria-label="Add new task or note">+ Add</button>
     <button type="button" class="chrome-btn" id="record-btn" style="display:none" aria-label="Open verified case record">
       <span>§ Record</span>
     </button>
@@ -763,26 +957,52 @@ textarea.field-input{min-height:82px;resize:vertical}
 
 <main id="main" tabindex="-1" aria-live="polite"></main>
 
+<!-- Quick Add Drawer (with live auto-bucket & effort preview) -->
+<div class="drawer-scrim" id="add-scrim">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Auto-Routed Capture</span>
+        <h2 id="add-title">Add Task or Note</h2>
+      </div>
+      <button type="button" class="close-btn" data-close="add-scrim" aria-label="Close add panel">✕</button>
+    </div>
+    <p class="rec-intro" style="margin:0">Type or dictate a task. Bucket and effort assign automatically as you type, or override below.</p>
+    <textarea id="quick-input" class="field-input" aria-label="Task description" placeholder="e.g., Call clerk tomorrow to verify filing receipt..."></textarea>
+    <div class="auto-preview-box">
+      <span class="auto-preview-label" id="auto-preview-text">Auto → Ready for input</span>
+      <button type="button" class="mini-btn" id="dictate-btn" style="display:none">🎙 Dictate</button>
+    </div>
+    <div class="capture-controls">
+      <select id="quick-bucket" aria-label="Bucket assignment"></select>
+      <select id="quick-effort" aria-label="Effort tier">
+        <option value="auto">Auto effort</option>
+        <option value="micro">⚡ Micro (15m)</option>
+        <option value="focus">📝 Focus (45m)</option>
+        <option value="deep">🧱 Deep (1h+)</option>
+      </select>
+    </div>
+    <textarea id="quick-notes" class="field-input" style="min-height:68px" aria-label="Optional starter notes" placeholder="Optional starter notes or phone number so you can jump right in..."></textarea>
+    <div class="actions-row">
+      <button type="button" class="btn-primary" id="quick-save-work">Add &amp; Begin Working</button>
+      <button type="button" class="btn-secondary" id="quick-save-queue">Save to Bucket</button>
+    </div>
+  </div>
+</div>
+
 <!-- Buckets Drawer -->
 <div class="drawer-scrim" id="buckets-scrim">
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="buckets-title">
     <div class="drawer-head">
       <div>
-        <span class="eyebrow">Saved &amp; Offloaded</span>
+        <span class="eyebrow">Saved &amp; In-Progress</span>
         <h2 id="buckets-title">Buckets</h2>
       </div>
       <button type="button" class="close-btn" data-close="buckets-scrim" aria-label="Close buckets">✕</button>
     </div>
     <p class="subtitle-line" id="effort-mix-line" style="text-align:left;margin:0"></p>
     <div id="buckets-list"></div>
-    <div class="capture-box">
-      <span class="eyebrow" style="margin-bottom:6px">Add Item</span>
-      <textarea id="new-input" class="field-input" aria-label="New task or note" placeholder="Add a follow-up, clerk question, or task..."></textarea>
-      <div class="capture-row">
-        <select id="new-bucket" aria-label="Select bucket"></select>
-        <button type="button" class="capture-add" id="new-add">Add ✓</button>
-      </div>
-    </div>
+    <button type="button" class="btn-secondary" data-open="add-scrim">+ Add New Task or Note</button>
   </div>
 </div>
 
@@ -887,7 +1107,13 @@ var PACK = {
       "text": "Put your signed form in the addressed envelope and place it in outgoing mail.",
       "source": "Updated packet · Prepared Nov 23 · Envelope ready",
       "effort": "micro",
-      "kind": "once"
+      "kind": "once",
+      "steps": [
+        "Check that the form is signed and dated.",
+        "Seal it inside the addressed envelope.",
+        "Put the envelope in outgoing mail."
+      ],
+      "workPrompt": "Optional: jot the date mailed or tracking number..."
     },
     {
       "id": "pat-agency-form",
@@ -895,7 +1121,12 @@ var PACK = {
       "text": "Sign the housing agency contact form when you have 15 quiet minutes.",
       "source": "Saved item · Non-urgent follow-up",
       "effort": "micro",
-      "kind": "once"
+      "kind": "once",
+      "steps": [
+        "Fill in contact phone and mailing address.",
+        "Sign and date the bottom line.",
+        "Place in folder for next drop-off."
+      ]
     },
     {
       "id": "pat-read-bg",
@@ -949,8 +1180,10 @@ var STORE = "efos_u2_" + PACK.packId + "_" + activeSandboxId + "_";
 var S = {
   activeTrack: "all",
   promotedId: null,
+  expandedWorkId: null,
   done: {},
   snoozed: {},
+  work: {},
   customItems: [],
   trace: [],
   lastAction: null,
@@ -977,8 +1210,10 @@ try {
     var p = JSON.parse(raw);
     if (p.activeTrack) S.activeTrack = p.activeTrack;
     if (p.promotedId) S.promotedId = p.promotedId;
+    if (p.expandedWorkId) S.expandedWorkId = p.expandedWorkId;
     if (p.done) S.done = p.done;
     if (p.snoozed) S.snoozed = p.snoozed;
+    if (p.work && typeof p.work === "object") S.work = p.work;
     if (Array.isArray(p.customItems)) S.customItems = p.customItems;
     if (Array.isArray(p.trace)) S.trace = p.trace;
     if (p.openBucket) S.openBucket = p.openBucket;
@@ -991,6 +1226,9 @@ try {
     if (typeof p.submitMsg === "string") S.submitMsg = p.submitMsg;
   }
 } catch (e) {}
+
+var activeTimerInterval = null;
+var timerRunningForId = null;
 
 function getLocalSalt() {
   try {
@@ -1005,7 +1243,6 @@ function getLocalSalt() {
   }
 }
 
-/* Fast deterministic FNV-1a + SHA-256 async upgrade for privacy-membrane trace hashing */
 function hashToken(val) {
   var str = getLocalSalt() + ":" + String(val || "");
   var h1 = 0x811c9dc5;
@@ -1049,8 +1286,10 @@ function save() {
     localStorage.setItem(STORE + "state", JSON.stringify({
       activeTrack: S.activeTrack,
       promotedId: S.promotedId,
+      expandedWorkId: S.expandedWorkId,
       done: S.done,
       snoozed: S.snoozed,
+      work: S.work,
       customItems: S.customItems,
       trace: S.trace.slice(-500),
       openBucket: S.openBucket,
@@ -1084,6 +1323,133 @@ function esc(s) {
   });
 }
 
+function ensureWorkState(item) {
+  if (!S.work[item.id]) {
+    var starterSteps = Array.isArray(item.steps)
+      ? item.steps.map(function (st) { return { text: st, done: false }; })
+      : [];
+    S.work[item.id] = {
+      startedAt: null,
+      updatedAt: null,
+      elapsedSec: 0,
+      notes: "",
+      nextBookmark: "",
+      steps: starterSteps
+    };
+  } else if (!Array.isArray(S.work[item.id].steps)) {
+    S.work[item.id].steps = [];
+  }
+  return S.work[item.id];
+}
+
+function hasProgress(item) {
+  var w = S.work[item.id];
+  if (!w) return false;
+  if (w.startedAt) return true;
+  if (w.notes && w.notes.trim()) return true;
+  if (w.nextBookmark && w.nextBookmark.trim()) return true;
+  if (Array.isArray(w.steps) && w.steps.some(function (s) { return s.done; })) return true;
+  return false;
+}
+
+function formatElapsed(sec) {
+  var s = Math.max(0, Math.floor(sec || 0));
+  var m = Math.floor(s / 60);
+  var rem = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+}
+
+function timeAgoLabel(ts) {
+  if (!ts) return "";
+  var mins = Math.max(0, Math.floor((now() - ts) / 60000));
+  if (mins < 1) return "just now";
+  if (mins < 60) return mins + "m ago";
+  var hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + "h ago";
+  return Math.floor(hrs / 24) + "d ago";
+}
+
+function stopWorkTimer() {
+  if (activeTimerInterval) {
+    clearInterval(activeTimerInterval);
+    activeTimerInterval = null;
+  }
+  timerRunningForId = null;
+}
+
+function toggleWorkTimer(item) {
+  var w = ensureWorkState(item);
+  if (timerRunningForId === item.id) {
+    stopWorkTimer();
+    save();
+    render();
+    return;
+  }
+  stopWorkTimer();
+  timerRunningForId = item.id;
+  if (!w.startedAt) w.startedAt = now();
+  activeTimerInterval = setInterval(function () {
+    var cur = S.work[item.id];
+    if (!cur || S.expandedWorkId !== item.id) {
+      stopWorkTimer();
+      return;
+    }
+    cur.elapsedSec = (cur.elapsedSec || 0) + 1;
+    cur.updatedAt = now();
+    var disp = document.getElementById("wb-timer-val");
+    if (disp) disp.textContent = formatElapsed(cur.elapsedSec);
+    if (cur.elapsedSec % 5 === 0) save();
+  }, 1000);
+  render();
+}
+
+function captureWorkbenchInputs(itemId) {
+  if (!itemId || !S.work[itemId]) return;
+  var notesEl = document.getElementById("wb-notes-input");
+  var nextEl = document.getElementById("wb-next-input");
+  if (notesEl) {
+    S.work[itemId].notes = notesEl.value;
+    S.work[itemId].updatedAt = now();
+  }
+  if (nextEl) {
+    S.work[itemId].nextBookmark = nextEl.value;
+    S.work[itemId].updatedAt = now();
+  }
+  save();
+}
+
+function beginOrResumeWork(item) {
+  if (!item) return;
+  var w = ensureWorkState(item);
+  if (!w.startedAt) w.startedAt = now();
+  w.updatedAt = now();
+  S.expandedWorkId = item.id;
+  S.promotedId = item.id;
+  recordEvent("start_work", item);
+  save();
+  render();
+}
+
+function pauseAndSavePlace(item, snoozeAfter) {
+  if (!item) return;
+  captureWorkbenchInputs(item.id);
+  stopWorkTimer();
+  var w = ensureWorkState(item);
+  w.updatedAt = now();
+  S.expandedWorkId = null;
+  if (snoozeAfter) {
+    var hrs = Number(ENGINE.snoozeHours) || 4;
+    S.snoozed[item.id] = now() + hrs * 3600000;
+    if (S.promotedId === item.id) S.promotedId = null;
+    S.lastAction = { type: "snooze", itemId: item.id, prevSnooze: null, label: "Saved your place & paused for " + hrs + "h." };
+  } else {
+    S.lastAction = { type: "pause", itemId: item.id, label: "Place saved — ready whenever you pick back up." };
+  }
+  recordEvent("pause_work", item);
+  save();
+  render();
+}
+
 function isAvailable(item) {
   if (S.activeTrack !== "all" && item.track && item.track !== S.activeTrack) return false;
   if (item.kind === "once" && S.done[item.id]) return false;
@@ -1103,7 +1469,11 @@ function nextItem() {
   var prio = {};
   order.forEach(function (k, idx) { prio[k] = idx; });
   var avail = items.filter(isAvailable);
+  /* Prefer active in-progress items first within same effort tier so users can pick up where they left off */
   avail.sort(function (a, b) {
+    var progA = hasProgress(a) ? 0 : 1;
+    var progB = hasProgress(b) ? 0 : 1;
+    if (progA !== progB) return progA - progB;
     var pa = (a.effort in prio) ? prio[a.effort] : 99;
     var pb = (b.effort in prio) ? prio[b.effort] : 99;
     if (pa !== pb) return pa - pb;
@@ -1125,15 +1495,18 @@ function todayDoneCount() {
 function markDone() {
   var item = nextItem();
   if (!item) return;
+  captureWorkbenchInputs(item.id);
+  stopWorkTimer();
   var prevDone = S.done[item.id] || null;
   var prevSnooze = S.snoozed[item.id] || null;
   S.done[item.id] = now();
   if (S.promotedId === item.id) S.promotedId = null;
+  if (S.expandedWorkId === item.id) S.expandedWorkId = null;
   if (item.kind === "recurring") {
     var days = Number(item.rescheduleDays) || 7;
     S.snoozed[item.id] = now() + days * 86400000;
   }
-  S.lastAction = { type: "done", itemId: item.id, prevDone: prevDone, prevSnooze: prevSnooze, label: "Marked completed." };
+  S.lastAction = { type: "done", itemId: item.id, prevDone: prevDone, prevSnooze: prevSnooze, label: "Marked completed (working notes preserved in ▦ Buckets)." };
   recordEvent("done", item);
   save();
   render();
@@ -1142,10 +1515,13 @@ function markDone() {
 function snooze(openDrawer) {
   var item = nextItem();
   if (!item) return;
+  captureWorkbenchInputs(item.id);
+  stopWorkTimer();
   var prevSnooze = S.snoozed[item.id] || null;
   var hrs = Number(ENGINE.snoozeHours) || 4;
   S.snoozed[item.id] = now() + hrs * 3600000;
   if (S.promotedId === item.id) S.promotedId = null;
+  if (S.expandedWorkId === item.id) S.expandedWorkId = null;
   S.lastAction = { type: "snooze", itemId: item.id, prevSnooze: prevSnooze, label: "Deferred for " + hrs + " hours." };
   recordEvent(openDrawer ? "defer" : "later", item);
   save();
@@ -1166,8 +1542,12 @@ function undoLast() {
     if (la.prevSnooze) S.snoozed[la.itemId] = la.prevSnooze;
     else delete S.snoozed[la.itemId];
     S.promotedId = la.itemId;
+  } else if (la.type === "pause") {
+    S.promotedId = la.itemId;
+    S.expandedWorkId = la.itemId;
   } else if (la.type === "add") {
     S.customItems = S.customItems.filter(function (it) { return it.id !== la.itemId; });
+    if (S.expandedWorkId === la.itemId) S.expandedWorkId = null;
   }
   S.lastAction = null;
   recordEvent("undo", null);
@@ -1176,7 +1556,7 @@ function undoLast() {
   renderBuckets();
 }
 
-function promoteItem(id) {
+function promoteItem(id, autoExpandWork) {
   delete S.snoozed[id];
   delete S.done[id];
   S.promotedId = id;
@@ -1184,8 +1564,15 @@ function promoteItem(id) {
   if (found && found.track && S.activeTrack !== "all" && S.activeTrack !== found.track) {
     S.activeTrack = "all";
   }
+  if (autoExpandWork && found) {
+    var w = ensureWorkState(found);
+    if (!w.startedAt) w.startedAt = now();
+    S.expandedWorkId = id;
+    recordEvent("start_work", found);
+  } else {
+    recordEvent("promote", found || null);
+  }
   S.lastAction = null;
-  recordEvent("promote", found || null);
   save();
   closeAllDrawers();
   render();
@@ -1193,14 +1580,14 @@ function promoteItem(id) {
 
 function detectEffort(text) {
   var t = text.toLowerCase();
-  if (/\b(call|check|ask|look up|search|verify|enroll|refill|schedule|pick up|confirm)\b/.test(t)) return "micro";
-  if (/\b(write|draft|email|compose|review|read|prepare|summarize)\b/.test(t)) return "focus";
-  if (/\b(research|plan|analyze|strategy|project|design|develop|organize|compile)\b/.test(t)) return "deep";
-  return "micro";
+  if (/\b(research|plan|analyze|strategy|project|design|develop|organize|compile|brief|memorandum)\b/.test(t)) return "deep";
+  if (/\b(write|draft|email|compose|review|read|prepare|summarize|audit|inspect)\b/.test(t)) return "focus";
+  if (/\b(call|check|ask|look up|search|verify|enroll|refill|schedule|pick up|confirm|mail|pay|send)\b/.test(t)) return "micro";
+  return text.length > 110 ? "focus" : "micro";
 }
 
 function detectBucket(text, forced) {
-  if (forced && forced !== "auto") return forced;
+  if (forced && forced !== "auto" && (forced in BUCKETS)) return forced;
   var t = text.toLowerCase();
   var kw = PACK.bucketKeywords || {};
   for (var key in kw) {
@@ -1212,29 +1599,93 @@ function detectBucket(text, forced) {
   return Object.keys(BUCKETS)[0];
 }
 
-function addNewItem() {
-  var input = document.getElementById("new-input");
-  var text = input.value.trim();
+function detectSnoozeCueHours(text) {
+  var t = text.toLowerCase();
+  var mHrs = t.match(/\bin\s+(\d{1,2})\s*(?:h|hr|hrs|hour|hours)\b/);
+  if (mHrs) return Math.min(168, Math.max(1, parseInt(mHrs[1], 10)));
+  if (/\btomorrow\b/.test(t)) return 18;
+  if (/\bnext week\b/.test(t)) return 120;
+  return 0;
+}
+
+function updateLiveCapturePreview() {
+  var inp = document.getElementById("quick-input");
+  var bSel = document.getElementById("quick-bucket");
+  var eSel = document.getElementById("quick-effort");
+  var prev = document.getElementById("auto-preview-text");
+  if (!inp || !prev) return;
+  var txt = inp.value.trim();
+  if (!txt) {
+    prev.textContent = "Auto → Type a task to see live bucket & effort routing";
+    return;
+  }
+  var bKey = detectBucket(txt, bSel ? bSel.value : "auto");
+  var eff = (eSel && eSel.value !== "auto") ? eSel.value : detectEffort(txt);
+  var cueHrs = detectSnoozeCueHours(txt);
+  var bObj = BUCKETS[bKey] || { icon: "§", label: bKey };
+  var effMap = { micro: "⚡ Micro · 15m", focus: "📝 Focus · 45m", deep: "🧱 Deep · 1h+" };
+  prev.textContent = "Routed → " + bObj.icon + " " + bObj.label + " · " + (effMap[eff] || eff) + (cueHrs ? " · scheduled +" + cueHrs + "h" : "");
+}
+
+function saveCapturedItem(startImmediately) {
+  var inp = document.getElementById("quick-input");
+  var notesInp = document.getElementById("quick-notes");
+  var bSel = document.getElementById("quick-bucket");
+  var eSel = document.getElementById("quick-effort");
+  var text = inp ? inp.value.trim() : "";
   if (!text) return;
-  var forced = document.getElementById("new-bucket").value;
-  var effort = detectEffort(text);
-  var bucket = detectBucket(text, forced);
+
+  var bKey = detectBucket(text, bSel ? bSel.value : "auto");
+  var eff = (eSel && eSel.value !== "auto") ? eSel.value : detectEffort(text);
+  var cueHrs = detectSnoozeCueHours(text);
   var newItem = {
     id: "custom_" + Date.now(),
     track: S.activeTrack !== "all" ? S.activeTrack : undefined,
-    bucket: bucket,
+    bucket: bKey,
     text: text,
-    source: "Added locally · " + new Date().toLocaleDateString(),
-    effort: effort,
+    source: "Captured locally · " + new Date().toLocaleDateString(),
+    effort: eff,
     kind: "once"
   };
+
   S.customItems.unshift(newItem);
-  S.promotedId = newItem.id;
-  S.lastAction = { type: "add", itemId: newItem.id, label: "Added new item." };
-  input.value = "";
-  recordEvent("add", newItem);
+  if (notesInp && notesInp.value.trim()) {
+    var w = ensureWorkState(newItem);
+    w.notes = notesInp.value.trim();
+    w.updatedAt = now();
+  }
+
+  if (startImmediately) {
+    var w2 = ensureWorkState(newItem);
+    w2.startedAt = now();
+    w2.updatedAt = now();
+    S.promotedId = newItem.id;
+    S.expandedWorkId = newItem.id;
+    recordEvent("add", newItem);
+    recordEvent("start_work", newItem);
+  } else {
+    if (cueHrs > 0) {
+      S.snoozed[newItem.id] = now() + cueHrs * 3600000;
+    } else {
+      S.promotedId = newItem.id;
+    }
+    recordEvent("add", newItem);
+  }
+
+  S.lastAction = {
+    type: "add",
+    itemId: newItem.id,
+    label: "Routed to " + (BUCKETS[bKey] ? BUCKETS[bKey].label : bKey) + " (" + eff + ")."
+  };
+
+  if (inp) inp.value = "";
+  if (notesInp) notesInp.value = "";
+  if (bSel) bSel.value = "auto";
+  if (eSel) eSel.value = "auto";
+  updateLiveCapturePreview();
+
   save();
-  renderBuckets();
+  closeAllDrawers();
   render();
 }
 
@@ -1252,7 +1703,7 @@ function stopSpeech() {
 
 function applySettings() {
   var r = document.documentElement;
-  r.style.setProperty("--fs", S.settings.size === "Large" ? "1.68rem" : "1.42rem");
+  r.style.setProperty("--fs", S.settings.size === "Large" ? "1.65rem" : "1.4rem");
   if (S.settings.theme === "Light") r.setAttribute("data-theme", "light");
   else if (S.settings.theme === "System") r.setAttribute("data-theme", "system");
   else r.setAttribute("data-theme", "dark");
@@ -1273,9 +1724,53 @@ function applySettings() {
   var bt = document.getElementById("buckets-total");
   if (bt) bt.textContent = String(openCount);
 
+  var dictBtn = document.getElementById("dictate-btn");
+  if (dictBtn) {
+    var hasSR = ("SpeechRecognition" in window) || ("webkitSpeechRecognition" in window);
+    dictBtn.style.display = hasSR ? "inline-block" : "none";
+  }
+
   document.querySelectorAll("[data-size]").forEach(function (b) { b.classList.toggle("sel", b.dataset.size === S.settings.size); });
   document.querySelectorAll("[data-theme]").forEach(function (b) { b.classList.toggle("sel", b.dataset.theme === S.settings.theme); });
   document.querySelectorAll("[data-speak]").forEach(function (b) { b.classList.toggle("sel", (b.dataset.speak === "on") === S.settings.speak); });
+}
+
+function renderWorkbenchHtml(item) {
+  var w = ensureWorkState(item);
+  var isRunning = (timerRunningForId === item.id);
+  var doneSteps = w.steps.filter(function (s) { return s.done; }).length;
+  var h = '<div class="workbench">' +
+    '<div class="wb-bar">' +
+    '<div class="wb-timer">' +
+    '<span>Session ' + '<strong id="wb-timer-val">' + formatElapsed(w.elapsedSec) + '</strong></span>' +
+    '<button type="button" class="wb-timer-btn" id="wb-timer-toggle">' + (isRunning ? 'Pause Timer' : (w.elapsedSec > 0 ? 'Resume Timer' : 'Start Timer')) + '</button>' +
+    '</div>' +
+    '<span class="wb-saved" id="wb-save-indicator">' + (w.updatedAt ? ('Saved ' + timeAgoLabel(w.updatedAt)) : 'Auto-saves locally') + '</span>' +
+    '</div>';
+
+  h += '<span class="wb-section-label">Working Steps' + (w.steps.length ? (' (' + doneSteps + '/' + w.steps.length + ')') : '') + '</span>';
+  if (w.steps.length) {
+    h += '<ul class="step-list">';
+    w.steps.forEach(function (st, idx) {
+      h += '<li><label class="step-row' + (st.done ? ' checked' : '') + '">' +
+        '<input type="checkbox" data-step-idx="' + idx + '"' + (st.done ? ' checked' : '') + '>' +
+        '<span>' + esc(st.text) + '</span></label></li>';
+    });
+    h += '</ul>';
+  }
+  h += '<div class="step-add-row">' +
+    '<input type="text" id="wb-new-step" aria-label="Add sub-step" placeholder="Add a sub-step...">' +
+    '<button type="button" class="step-add-btn" id="wb-add-step-btn">+ Step</button>' +
+    '</div>';
+
+  h += '<label class="wb-section-label" for="wb-notes-input">Working Notes &amp; Draft Scratchpad</label>' +
+    '<textarea id="wb-notes-input" class="wb-notes" placeholder="' + esc(item.workPrompt || "Jot call notes, clerk reference numbers, draft lines, or findings here...") + '">' + esc(w.notes || "") + '</textarea>';
+
+  h += '<label class="wb-section-label" for="wb-next-input">Bookmark: Next Step When You Return</label>' +
+    '<input type="text" id="wb-next-input" class="wb-next-input" placeholder="e.g., Waiting on callback from records desk; ask for ext. 4" value="' + esc(w.nextBookmark || "") + '">';
+
+  h += '</div>';
+  return h;
 }
 
 function render() {
@@ -1306,43 +1801,81 @@ function render() {
   }
 
   if (!item) {
+    stopWorkTimer();
     var c = todayDoneCount();
     h += '<div class="caught-up">' +
       '<h2>Queue complete for now.</h2>' +
       (c > 0 ? '<p>' + c + ' ' + (c === 1 ? 'item' : 'items') + ' completed today.</p>' : '') +
-      '<p>Deferred items resurface automatically when due, or open ▦ Buckets to pull any item back immediately.</p>' +
-      '<button type="button" class="btn-secondary" data-open="buckets-scrim" style="max-width:18rem;margin:8px auto 0">Open ▦ Buckets</button>' +
-      '</div>';
+      '<p>Deferred items resurface when due, or open ▦ Buckets / + Add anytime.</p>' +
+      '<div class="actions-row" style="max-width:22rem;margin:10px auto 0">' +
+      '<button type="button" class="btn-secondary" data-open="buckets-scrim">Open ▦ Buckets</button>' +
+      '<button type="button" class="btn-work" data-open="add-scrim">+ Add Task</button>' +
+      '</div></div>';
     stopSpeech();
   } else {
     S.currentId = item.id;
+    var isExpanded = (S.expandedWorkId === item.id);
+    var inProg = hasProgress(item);
+    var wState = S.work[item.id];
     var effortLabels = { micro: "⚡ Micro · 15m", focus: "📝 Focus · 45m", deep: "🧱 Deep · 1h+" };
     var bLabel = BUCKETS[item.bucket] ? BUCKETS[item.bucket].label : item.bucket;
     var trObj = TRACKS.find(function (t) { return t.id === item.track; });
     var snoozeHrs = Number(ENGINE.snoozeHours) || 4;
 
-    h += '<div class="card">' +
+    h += '<div class="card' + (isExpanded ? ' working' : '') + '">' +
       '<div class="card-meta">' +
       '<span class="chip ' + esc(item.effort) + '">' + (effortLabels[item.effort] || esc(item.effort)) + '</span>' +
       '<span class="lane-tag">' + esc(bLabel) + (trObj ? ' · ' + esc(trObj.label) : '') + '</span>' +
+      (inProg ? '<span class="chip progress">In Progress' + (wState && wState.updatedAt ? (' · ' + timeAgoLabel(wState.updatedAt)) : '') + '</span>' : '') +
       (item.badge ? '<span class="chip ' + (item.verify ? 'verify' : 'micro') + '">' + esc(item.badge) + '</span>' : '') +
       (item.verify && !item.badge ? '<span class="chip verify">[VERIFY]</span>' : '') +
       '</div>' +
-      '<p class="card-text">' + esc(item.text) + '</p>' +
-      '<p class="card-source">' + esc(item.source || "") + '</p>' +
-      '<div class="actions">' +
-      '<button type="button" class="btn-primary" id="btn-done">Done</button>' +
-      '<button type="button" class="btn-secondary" id="btn-later">Later (' + snoozeHrs + 'h)</button>' +
-      '<button type="button" class="btn-tert" id="btn-defer">Defer &amp; View Buckets</button>' +
-      '</div>' +
-      '</div>';
+      '<p class="card-text">' + esc(item.text) + '</p>';
 
-    if (S.settings.speak) {
+    if (!isExpanded && inProg && wState) {
+      var resumeSnippet = (wState.nextBookmark && wState.nextBookmark.trim())
+        ? wState.nextBookmark.trim()
+        : ((wState.notes && wState.notes.trim()) ? wState.notes.trim().slice(0, 140) : "");
+      var checkedCount = Array.isArray(wState.steps) ? wState.steps.filter(function (s) { return s.done; }).length : 0;
+      if (resumeSnippet || checkedCount > 0) {
+        h += '<div class="resume-preview">' +
+          '<strong>Where You Left Off' + (checkedCount > 0 ? (' · ' + checkedCount + '/' + wState.steps.length + ' steps done') : '') + '</strong>' +
+          esc(resumeSnippet || "Steps checked — tap below to resume.") +
+          '</div>';
+      }
+    }
+
+    h += '<p class="card-source">' + esc(item.source || "") + '</p>';
+
+    if (isExpanded) {
+      h += renderWorkbenchHtml(item);
+      h += '<div class="actions">' +
+        '<button type="button" class="btn-primary" id="btn-done">Complete Task</button>' +
+        '<div class="actions-row">' +
+        '<button type="button" class="btn-secondary" id="btn-pause-keep">Save Place &amp; Collapse</button>' +
+        '<button type="button" class="btn-secondary" id="btn-pause-later">Pause for ' + snoozeHrs + 'h</button>' +
+        '</div></div>';
+    } else {
+      h += '<div class="actions">' +
+        '<button type="button" class="btn-work" id="btn-begin-work">' +
+        (inProg ? '▸ Pick Up Where You Left Off' : '▸ Begin Working') +
+        '</button>' +
+        '<div class="actions-row">' +
+        '<button type="button" class="btn-primary" id="btn-done">Done</button>' +
+        '<button type="button" class="btn-secondary" id="btn-later">Later (' + snoozeHrs + 'h)</button>' +
+        '</div>' +
+        '<button type="button" class="btn-tert" id="btn-defer">Defer &amp; View Buckets</button>' +
+        '</div>';
+    }
+    h += '</div>';
+
+    if (S.settings.speak && !isExpanded) {
       speak(item.text + (item.source ? ". " + item.source : ""));
     }
   }
 
   var doneToday = todayDoneCount();
+  var inProgTotal = items.filter(function (i) { return !(i.kind === "once" && S.done[i.id]) && hasProgress(i); }).length;
   var microC = items.filter(function (i) { return i.effort === "micro"; }).length;
   var focusC = items.filter(function (i) { return i.effort === "focus"; }).length;
   var deepC = items.filter(function (i) { return i.effort === "deep"; }).length;
@@ -1351,7 +1884,7 @@ function render() {
   h += '<div class="progress-wrap">' +
     '<div class="progress-bar-group">' +
     '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-    '<span class="progress-label">Today ' + doneToday + '/' + items.length + '</span>' +
+    '<span class="progress-label">Today ' + doneToday + '/' + items.length + (inProgTotal ? (' · ' + inProgTotal + ' active') : '') + '</span>' +
     '</div>' +
     '<span class="progress-label">Mix ' + microC + 'M · ' + focusC + 'F · ' + deepC + 'D</span>' +
     '</div>';
@@ -1364,11 +1897,12 @@ function render() {
   main.innerHTML = h;
 }
 
-function populateBucketSelect() {
-  var sel = document.getElementById("new-bucket");
+function populateBucketSelects() {
+  var sel = document.getElementById("quick-bucket");
+  if (!sel) return;
   var h = '<option value="auto">Auto-assign bucket</option>';
   for (var key in BUCKETS) {
-    h += '<option value="' + esc(key) + '">' + esc(BUCKETS[key].label) + '</option>';
+    h += '<option value="' + esc(key) + '">' + esc(BUCKETS[key].icon + " " + BUCKETS[key].label) + '</option>';
   }
   sel.innerHTML = h;
 }
@@ -1377,7 +1911,7 @@ function renderBuckets() {
   var items = allItems();
   var mixEl = document.getElementById("effort-mix-line");
   if (mixEl) {
-    mixEl.textContent = "Every offloaded item stays visible here. Tap Focus Now to pull any item straight to the main card.";
+    mixEl.textContent = "All items & saved working notes stay retrievable here. Tap Work / Resume to jump right back in.";
   }
   var container = document.getElementById("buckets-list");
   var h = "";
@@ -1396,19 +1930,28 @@ function renderBuckets() {
     list.forEach(function (it) {
       var isDone = it.kind === "once" && Boolean(S.done[it.id]);
       var isSnoozed = Boolean(S.snoozed[it.id] && S.snoozed[it.id] > now());
+      var inProg = hasProgress(it);
+      var w = S.work[it.id];
+      var isCustom = String(it.id).indexOf("custom_") === 0;
+      var snippet = w ? ((w.nextBookmark && w.nextBookmark.trim()) || (w.notes && w.notes.trim().slice(0, 90)) || "") : "";
+
       h += '<div class="bucket-item' + (isDone ? ' done' : '') + '">';
       h += '<div class="bucket-item-top">' +
         '<span class="dot ' + esc(it.effort) + '"></span>' +
         '<div style="flex:1">' +
         '<div class="bucket-item-text">' + esc(it.text) + '</div>' +
         '<div class="bucket-item-meta">' + esc(it.effort) +
+        (inProg && !isDone ? ' · in progress' : '') +
         (it.verify ? ' · [VERIFY]' : '') +
         (isSnoozed ? ' · deferred' : '') +
         (isDone ? ' · completed' : '') + '</div>' +
+        (snippet ? '<div class="bucket-note-snippet">' + esc(snippet) + '</div>' : '') +
         '</div></div>';
       h += '<div class="bucket-item-actions">' +
-        '<button type="button" class="mini-btn go" data-promote="' + esc(it.id) + '">' + (isDone ? 'Reopen' : 'Focus Now') + '</button>' +
-        (!isDone ? '<button type="button" class="mini-btn" data-complete="' + esc(it.id) + '">Mark Done</button>' : '') +
+        '<button type="button" class="mini-btn go" data-work="' + esc(it.id) + '">' + (isDone ? 'Reopen & Work' : (inProg ? '▸ Resume Work' : '▸ Begin Work')) + '</button>' +
+        (!isDone ? '<button type="button" class="mini-btn" data-promote="' + esc(it.id) + '">Focus Card</button>' : '') +
+        (!isDone ? '<button type="button" class="mini-btn" data-complete="' + esc(it.id) + '">Done</button>' : '') +
+        (isCustom ? '<button type="button" class="mini-btn danger" data-delete="' + esc(it.id) + '">Delete</button>' : '') +
         '</div>';
       h += '</div>';
     });
@@ -1477,7 +2020,7 @@ function renderFeedback() {
       k: "updateFormat",
       q: "Preferred layout density",
       opts: [
-        ["Single active card", "One prioritized action at a time with Buckets on the side."],
+        ["Single active card + expandable workbench", "Triage first, expand in place when ready to work."],
         ["Chronological timeline", "Ordered dates and upcoming statutory windows."],
         ["Full dossier first", "Open directly to source-keyed citations and filings."]
       ]
@@ -1486,8 +2029,8 @@ function renderFeedback() {
       k: "captureMode",
       q: "Preferred way to add new items",
       opts: [
-        ["Quick text + auto-bucket", "Type a short line and let the engine tag effort."],
-        ["Voice note", "Speak a short update."],
+        ["Quick text + auto-bucket", "Type a short line and let the engine route bucket & effort."],
+        ["Voice dictation", "Speak a short task or note."],
         ["Photo / document scan", "Upload a notice or page."]
       ]
     },
@@ -1505,8 +2048,8 @@ function renderFeedback() {
       k: "mostUsefulView",
       q: "Most valuable part of this workspace",
       opts: [
-        ["One-at-a-time triage", "Done / Later / Defer flow."],
-        ["Lossless Buckets drawer", "Seeing every saved item organized by lane."],
+        ["Begin Working / Pick Up Where I Left Off", "In-card steps, scratchpad, and resume bookmark."],
+        ["Lossless Buckets + Auto-Capture", "Seeing every saved item organized by lane."],
         ["Source-keyed Record", "Verified dates, citations, and [VERIFY] flags."]
       ]
     }
@@ -1530,7 +2073,7 @@ function renderFeedback() {
     '<input type="text" id="fb-respondent" class="field-input" aria-label="Optional initials or reviewer tag" placeholder="Optional initials or reviewer ID" value="' + esc(S.respondentTag) + '">' +
     '<label class="toggle-row" style="margin-bottom:12px">' +
     '<input type="checkbox" id="fb-prefs-only"' + (S.prefsOnly ? ' checked' : '') + '>' +
-    '<span><strong>Privacy-Membrane Mode (Recommended)</strong><br><span style="color:var(--muted);font-size:.78rem">Send only workflow preferences and salted-hash timing counts — omit case answers and personal identifiers.</span></span>' +
+    '<span><strong>Privacy-Membrane Mode (Recommended)</strong><br><span style="color:var(--muted);font-size:.78rem">Send only workflow preferences and salted-hash timing counts — omit case answers, scratchpad notes, and personal identifiers.</span></span>' +
     '</label>' +
     '<button type="button" class="btn-primary" id="fb-submit-btn"' + (S.submitBusy ? ' disabled' : '') + '>' +
     (S.submitBusy ? 'Submitting...' : 'Submit Feedback') + '</button>';
@@ -1546,7 +2089,7 @@ function renderFeedback() {
 }
 
 function buildFeedbackPayload() {
-  var counts = { done: 0, later: 0, defer: 0, add: 0, promote: 0, undo: 0 };
+  var counts = { done: 0, later: 0, defer: 0, add: 0, promote: 0, undo: 0, start_work: 0, pause_work: 0, step_check: 0 };
   S.trace.forEach(function (ev) {
     if (ev.action in counts) counts[ev.action]++;
   });
@@ -1630,7 +2173,8 @@ function downloadHashedTrace() {
 }
 
 function closeAllDrawers() {
-  ["buckets-scrim", "record-scrim", "feedback-scrim", "settings-scrim"].forEach(function (id) {
+  if (S.expandedWorkId) captureWorkbenchInputs(S.expandedWorkId);
+  ["add-scrim", "buckets-scrim", "record-scrim", "feedback-scrim", "settings-scrim"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.classList.remove("open");
   });
@@ -1648,26 +2192,122 @@ function openDrawerById(id) {
     renderRecord();
   } else if (id === "feedback-scrim") {
     renderFeedback();
+  } else if (id === "add-scrim") {
+    updateLiveCapturePreview();
   }
   var el = document.getElementById(id);
   if (el) el.classList.add("open");
+  if (id === "add-scrim") {
+    var qi = document.getElementById("quick-input");
+    if (qi) setTimeout(function () { qi.focus(); }, 30);
+  }
 }
 
-/* ── Event Delegation ── */
-document.addEventListener("change", function (e) {
-  if (e.target && e.target.id === "fb-prefs-only") {
-    captureFeedbackInputs();
-    S.prefsOnly = Boolean(e.target.checked);
-    save();
-    renderFeedback();
+/* ── Live Auto-Save & Auto-Preview Input Listeners ── */
+document.addEventListener("input", function (e) {
+  var t = e.target;
+  if (!t) return;
+  if (t.id === "quick-input") {
+    updateLiveCapturePreview();
+    return;
+  }
+  if ((t.id === "wb-notes-input" || t.id === "wb-next-input") && S.expandedWorkId) {
+    captureWorkbenchInputs(S.expandedWorkId);
+    var ind = document.getElementById("wb-save-indicator");
+    if (ind) ind.textContent = "✓ Saved just now";
   }
 });
 
+document.addEventListener("change", function (e) {
+  var t = e.target;
+  if (!t) return;
+  if (t.id === "quick-bucket" || t.id === "quick-effort") {
+    updateLiveCapturePreview();
+    return;
+  }
+  if (t.id === "fb-prefs-only") {
+    captureFeedbackInputs();
+    S.prefsOnly = Boolean(t.checked);
+    save();
+    renderFeedback();
+    return;
+  }
+  if (t.hasAttribute("data-step-idx") && S.expandedWorkId) {
+    var idx = parseInt(t.getAttribute("data-step-idx"), 10);
+    var curItem = allItems().find(function (i) { return i.id === S.expandedWorkId; });
+    if (curItem) {
+      captureWorkbenchInputs(curItem.id);
+      var w = ensureWorkState(curItem);
+      if (w.steps[idx]) {
+        w.steps[idx].done = Boolean(t.checked);
+        w.updatedAt = now();
+        recordEvent("step_check", curItem);
+        save();
+        render();
+      }
+    }
+  }
+});
+
+/* ── Voice Dictation in Quick Add ── */
+var activeRecognition = null;
+function toggleDictation() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  var btn = document.getElementById("dictate-btn");
+  if (activeRecognition) {
+    activeRecognition.stop();
+    activeRecognition = null;
+    if (btn) btn.textContent = "🎙 Dictate";
+    return;
+  }
+  var rec = new SR();
+  rec.lang = "en-US";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  activeRecognition = rec;
+  if (btn) btn.textContent = "■ Listening...";
+  rec.onresult = function (ev) {
+    var transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+    var inp = document.getElementById("quick-input");
+    if (inp && transcript) {
+      inp.value = (inp.value ? (inp.value.trim() + " ") : "") + transcript;
+      updateLiveCapturePreview();
+    }
+  };
+  rec.onend = function () {
+    activeRecognition = null;
+    if (btn) btn.textContent = "🎙 Dictate";
+  };
+  rec.onerror = function () {
+    activeRecognition = null;
+    if (btn) btn.textContent = "🎙 Dictate";
+  };
+  rec.start();
+}
+
+function addWorkbenchStep() {
+  if (!S.expandedWorkId) return;
+  var curItem = allItems().find(function (i) { return i.id === S.expandedWorkId; });
+  var inp = document.getElementById("wb-new-step");
+  if (!curItem || !inp || !inp.value.trim()) return;
+  captureWorkbenchInputs(curItem.id);
+  var w = ensureWorkState(curItem);
+  w.steps.push({ text: inp.value.trim(), done: false });
+  w.updatedAt = now();
+  save();
+  render();
+  var nextInp = document.getElementById("wb-new-step");
+  if (nextInp) nextInp.focus();
+}
+
+/* ── Click Delegation ── */
 document.addEventListener("click", function (e) {
   var t = e.target;
 
   if (t.classList && (t.classList.contains("drawer-scrim") || t.classList.contains("popover-scrim"))) {
     captureFeedbackInputs();
+    if (S.expandedWorkId) captureWorkbenchInputs(S.expandedWorkId);
     t.classList.remove("open");
     return;
   }
@@ -1688,6 +2328,7 @@ document.addEventListener("click", function (e) {
   }
 
   if (t.closest("#buckets-btn")) { openDrawerById("buckets-scrim"); return; }
+  if (t.closest("#add-btn")) { openDrawerById("add-scrim"); return; }
   if (t.closest("#record-btn")) { openDrawerById("record-scrim"); return; }
   if (t.closest("#feedback-btn")) { openDrawerById("feedback-scrim"); return; }
   if (t.closest("#settings-btn")) { openDrawerById("settings-scrim"); return; }
@@ -1707,27 +2348,41 @@ document.addEventListener("click", function (e) {
 
   var trBtn = t.closest("[data-track]");
   if (trBtn) {
+    if (S.expandedWorkId) captureWorkbenchInputs(S.expandedWorkId);
+    stopWorkTimer();
     S.activeTrack = trBtn.getAttribute("data-track");
     S.promotedId = null;
+    S.expandedWorkId = null;
     save();
     render();
     return;
   }
 
+  if (t.id === "btn-begin-work") { beginOrResumeWork(nextItem()); return; }
+  if (t.id === "btn-pause-keep") { pauseAndSavePlace(nextItem(), false); return; }
+  if (t.id === "btn-pause-later") { pauseAndSavePlace(nextItem(), true); return; }
+  if (t.id === "wb-timer-toggle") { var cur = nextItem(); if (cur) toggleWorkTimer(cur); return; }
+  if (t.id === "wb-add-step-btn") { addWorkbenchStep(); return; }
+
   if (t.id === "btn-done") { markDone(); return; }
   if (t.id === "btn-later") { snooze(false); return; }
   if (t.id === "btn-defer") { snooze(true); return; }
   if (t.id === "undo-btn") { undoLast(); return; }
-  if (t.id === "new-add") { addNewItem(); return; }
+  if (t.id === "quick-save-work") { saveCapturedItem(true); return; }
+  if (t.id === "quick-save-queue") { saveCapturedItem(false); return; }
+  if (t.id === "dictate-btn") { toggleDictation(); return; }
   if (t.id === "fb-submit-btn") { submitFeedback(); return; }
   if (t.id === "export-trace-btn") { downloadHashedTrace(); return; }
 
   if (t.id === "reset-btn") {
-    if (confirm("Reset local completion and snooze state for this workspace?")) {
+    if (confirm("Reset local completion, working notes, and snooze state for this workspace?")) {
+      stopWorkTimer();
       S.done = {};
       S.snoozed = {};
+      S.work = {};
       S.customItems = [];
       S.promotedId = null;
+      S.expandedWorkId = null;
       S.lastAction = null;
       save();
       closeAllDrawers();
@@ -1745,9 +2400,15 @@ document.addEventListener("click", function (e) {
     return;
   }
 
+  var workBtn = t.closest("[data-work]");
+  if (workBtn) {
+    promoteItem(workBtn.getAttribute("data-work"), true);
+    return;
+  }
+
   var promBtn = t.closest("[data-promote]");
   if (promBtn) {
-    promoteItem(promBtn.getAttribute("data-promote"));
+    promoteItem(promBtn.getAttribute("data-promote"), false);
     return;
   }
 
@@ -1758,11 +2419,27 @@ document.addEventListener("click", function (e) {
     if (found) {
       S.done[cid] = now();
       if (S.promotedId === cid) S.promotedId = null;
+      if (S.expandedWorkId === cid) S.expandedWorkId = null;
       recordEvent("done", found);
       save();
       renderBuckets();
       render();
     }
+    return;
+  }
+
+  var delBtn = t.closest("[data-delete]");
+  if (delBtn) {
+    var did = delBtn.getAttribute("data-delete");
+    S.customItems = S.customItems.filter(function (i) { return i.id !== did; });
+    delete S.work[did];
+    delete S.done[did];
+    delete S.snoozed[did];
+    if (S.promotedId === did) S.promotedId = null;
+    if (S.expandedWorkId === did) S.expandedWorkId = null;
+    save();
+    renderBuckets();
+    render();
     return;
   }
 
@@ -1794,30 +2471,45 @@ document.addEventListener("click", function (e) {
     save();
     applySettings();
     if (S.settings.speak) {
-      var cur = nextItem();
-      if (cur) speak(cur.text + (cur.source ? ". " + cur.source : ""));
+      var cur2 = nextItem();
+      if (cur2) speak(cur2.text + (cur2.source ? ". " + cur2.source : ""));
     } else {
       stopSpeech();
     }
   }
 });
 
-document.getElementById("new-input").addEventListener("keydown", function (e) {
-  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") addNewItem();
-});
-
 document.addEventListener("keydown", function (e) {
+  if (e.target && e.target.id === "wb-new-step" && e.key === "Enter") {
+    e.preventDefault();
+    addWorkbenchStep();
+    return;
+  }
+  if (e.target && e.target.id === "quick-input" && (e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    saveCapturedItem(true);
+    return;
+  }
   if (e.key === "Escape") {
     captureFeedbackInputs();
-    closeAllDrawers();
-    return;
+    var openModal = document.querySelector(".drawer-scrim.open, .popover-scrim.open");
+    if (openModal) {
+      closeAllDrawers();
+      return;
+    }
+    if (S.expandedWorkId) {
+      pauseAndSavePlace(nextItem(), false);
+      return;
+    }
   }
   var tag = e.target && e.target.tagName;
   if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT" || tag === "BUTTON") return;
   var anyOpen = document.querySelector(".drawer-scrim.open, .popover-scrim.open");
   if (anyOpen) return;
 
-  if (e.key === " " || e.key === "Enter") { e.preventDefault(); markDone(); }
+  if (e.key === "w" || e.key === "W") { e.preventDefault(); beginOrResumeWork(nextItem()); }
+  else if (e.key === "n" || e.key === "N") { e.preventDefault(); openDrawerById("add-scrim"); }
+  else if (e.key === " " || e.key === "Enter") { e.preventDefault(); markDone(); }
   else if (e.key === "s" || e.key === "S") { e.preventDefault(); snooze(false); }
   else if (e.key === "b" || e.key === "B") { e.preventDefault(); openDrawerById("buckets-scrim"); }
   else if ((e.key === "r" || e.key === "R") && PACK.recordSections && PACK.recordSections.length) {
@@ -1827,7 +2519,6 @@ document.addEventListener("keydown", function (e) {
   else if (e.key === "z" || e.key === "Z") { e.preventDefault(); undoLast(); }
 });
 
-/* Programmatic hook compatible with trace_adapter.py sandbox & efos_alpha_tuner.py */
 window.EFOS_SANDBOX = {
   packId: PACK.packId,
   sandboxId: activeSandboxId,
@@ -1853,7 +2544,7 @@ window.EFOS_SANDBOX = {
   }
 };
 
-populateBucketSelect();
+populateBucketSelects();
 render();
 </script>
 </body>
