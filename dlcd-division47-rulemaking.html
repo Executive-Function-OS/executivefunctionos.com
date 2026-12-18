@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DLCD Division 47 (Oregon Homes) Rulemaking &amp; Public Comments | Annika Eriksson</title>
+  <meta name="description" content="Structured public rulemaking archive for OAR Chapter 660, Division 047 (Middle Housing & Oregon Homes): Formal Public Comment Memoranda, OAR Redlines, Agency Scope Responses, and Comparative Municipal Submissions by Annika Eriksson, Phase One MHOR RAC Member.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-slate-deep: #0F172A;
+      --bg-slate-mid: #1E293B;
+      --bg-slate-soft: #F1F5F9;
+      --ink-primary: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --signal-teal: #0D9488;
+      --signal-teal-light: #CCFBF1;
+      --signal-teal-bg: #F0FDFA;
+      --resonant-amber: #D97706;
+      --resonant-amber-light: #FEF3C7;
+      --resonant-amber-bg: #FFFBEB;
+      --crimson-alert: #BE123C;
+      --crimson-bg: #FFF1F2;
+      --border-subtle: #CBD5E1;
+      --border-strong: #0F172A;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--signal-teal);
+      color: #F8FAFC;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .top-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
+
+    .top-nav-brand strong {
+      color: #F8FAFC;
+      font-weight: 600;
+    }
+
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover {
+      background: rgba(13, 148, 136, 0.25);
+      border-color: var(--signal-teal);
+      color: #FFFFFF;
+    }
+
+    .nav-pill.primary {
+      background: var(--signal-teal);
+      border-color: var(--signal-teal);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-pill.amber {
+      background: rgba(217, 119, 6, 0.22);
+      border-color: var(--resonant-amber);
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    /* Main Monograph Container */
+    .monograph-shell {
+      max-width: 1180px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Title Page / Masthead Card */
+    .masthead-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      padding: 2.75rem 3rem;
+      margin-bottom: 2.25rem;
+      position: relative;
+    }
+
+    .masthead-overline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .masthead-badge {
+      background: var(--bg-slate-deep);
+      color: #F8FAFC;
+      padding: 0.2rem 0.6rem;
+      font-weight: 600;
+      border-left: 3px solid var(--signal-teal);
+    }
+
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink-primary);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .masthead-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.45;
+    }
+
+    .masthead-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      background: var(--bg-slate-soft);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--signal-teal);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.85rem;
+    }
+
+    .meta-item-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-item-value {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Callout Boxes */
+    .paradox-box {
+      background: var(--signal-teal-bg);
+      border: 1px solid #99F6E4;
+      border-left: 5px solid var(--signal-teal);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .paradox-box h3 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0F766E;
+      margin-bottom: 0.45rem;
+    }
+
+    .paradox-box p {
+      font-size: 0.96rem;
+      color: var(--ink-primary);
+      line-height: 1.6;
+    }
+
+    .notice-box {
+      background: var(--resonant-amber-bg);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--resonant-amber);
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .notice-box strong {
+      color: #92400E;
+    }
+
+    /* Section Containers */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--bg-slate-deep);
+      padding: 2.25rem 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-card.teal-top {
+      border-top-color: var(--signal-teal);
+    }
+
+    .section-card.amber-top {
+      border-top-color: var(--resonant-amber);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--bg-slate-soft);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--signal-teal);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Status & Evidentiary Badges */
+    .ev-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .ev-cat-a {
+      background: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .ev-cat-b {
+      background: #E0E7FF;
+      color: #1E40AF;
+      border: 1px solid #A5B4FC;
+    }
+
+    .ev-cat-c {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+
+    .ev-adverse {
+      background: #FFE4E6;
+      color: #9F1239;
+      border: 1px solid #FDA4AF;
+    }
+
+    /* Redline Cards */
+    .redline-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--resonant-amber);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .redline-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .redline-rule-id {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #92400E;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .redline-purpose {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .redline-code {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      border-radius: 4px;
+    }
+
+    .redline-ins {
+      background: #DCFCE7;
+      color: #14532D;
+      font-weight: 600;
+      padding: 0.05rem 0.25rem;
+      border-bottom: 1px solid #86EFAC;
+    }
+
+    /* Modern Web Guidance Responsive Tables */
+    .table-wrapper {
+      container-type: inline-size;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1.25rem 0 1.5rem;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--signal-teal);
+      outline-offset: 2px;
+    }
+
+    table.scholarly-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    table.scholarly-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-slate-deep);
+      color: #F8FAFC;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--signal-teal);
+      z-index: 1;
+    }
+
+    table.scholarly-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+
+    table.scholarly-table tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    table.scholarly-table tbody tr:hover {
+      background: #F0FDFA;
+    }
+
+    @container (max-width: 640px) {
+      table.scholarly-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      table.scholarly-table tbody tr {
+        display: block;
+        border-bottom: 2px solid var(--border-subtle);
+        padding: 0.75rem;
+      }
+      table.scholarly-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.4rem 0.25rem;
+        border-bottom: 1px dashed #E2E8F0;
+        text-align: right;
+      }
+      table.scholarly-table tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-mono);
+        font-weight: 600;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--ink-primary);
+        text-align: left;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Native Details / Disclosure Accordion */
+    details.audit-disclosure {
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    details.audit-disclosure summary {
+      padding: 1rem 1.25rem;
+      background: var(--bg-slate-soft);
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      border-left: 4px solid var(--signal-teal);
+    }
+
+    details.audit-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.audit-disclosure summary::after {
+      content: "+ Expand Full Text";
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--signal-teal);
+      text-transform: uppercase;
+    }
+
+    details.audit-disclosure[open] summary::after {
+      content: "− Collapse Text";
+    }
+
+    .disclosure-body {
+      padding: 1.75rem 2rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--ink-primary);
+    }
+
+    .disclosure-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--ink-primary);
+      margin: 1.5rem 0 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.3rem;
+    }
+
+    .disclosure-body h4 {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0F766E;
+      margin: 1.1rem 0 0.4rem;
+    }
+
+    .disclosure-body p {
+      margin-bottom: 0.95rem;
+    }
+
+    .disclosure-body ul, .disclosure-body ol {
+      margin: 0.5rem 0 1rem 1.5rem;
+    }
+
+    .disclosure-body li {
+      margin-bottom: 0.4rem;
+    }
+
+    .disclosure-body blockquote {
+      border-left: 4px solid var(--signal-teal);
+      background: var(--signal-teal-bg);
+      padding: 0.9rem 1.2rem;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+
+    /* Deliverable / Exhibit Vault Grid */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .vault-card {
+      background: var(--bg-slate-soft);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--bg-slate-deep);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .vault-card.teal {
+      border-left-color: var(--signal-teal);
+    }
+
+    .vault-card.amber {
+      border-left-color: var(--resonant-amber);
+    }
+
+    .vault-card h4 {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .vault-card p {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .vault-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 3px;
+      background: var(--bg-slate-deep);
+      color: #FFFFFF;
+      transition: background 0.15s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--signal-teal);
+    }
+
+    .btn-link.secondary {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-link.secondary:hover {
+      border-color: var(--signal-teal);
+      color: var(--signal-teal);
+    }
+
+    .monograph-footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 3rem;
+    }
+
+    @media print {
+      .top-nav {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+        font-size: 11pt;
+      }
+      .monograph-shell {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .section-card, .masthead-card {
+        box-shadow: none;
+        border: 1px solid #000;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="top-nav" aria-label="DLCD Division 47 Rulemaking Navigation">
+    <div class="top-nav-brand">
+      <span>OREGON DLCD / LCDC DOCKET</span>
+      <strong>OAR CHAPTER 660, DIVISION 047 (MHOR)</strong>
+    </div>
+    <div class="top-nav-links">
+      <a href="oregon-city-accountability-research.html" class="nav-pill amber">← Oregon City Compendium</a>
+      <a href="retrospective-justice-foreclosure-forensics.html" class="nav-pill primary">⚖ Forensic Ledger</a>
+      <a href="why-paladin.html" class="nav-pill">🏛 Frontier Law &amp; PALADIN</a>
+      <a href="#chronology" class="nav-pill">1. 5-Wave Chronology</a>
+      <a href="#redlines" class="nav-pill">2. Proposed OAR Redlines</a>
+      <a href="#foreclosure-nexus" class="nav-pill">3. Foreclosure &amp; Title Nexus</a>
+      <a href="#record-clash" class="nav-pill">4. Comparative Record</a>
+      <a href="#full-memoranda" class="nav-pill">5. Full Public Comments</a>
+      <a href="#exhibit-vault" class="nav-pill">6. Primary PDF Vault</a>
+      <button type="button" class="nav-pill" onclick="window.print()">🖨️ Print / PDF</button>
+      <button type="button" class="nav-pill primary" onclick="copyShareUrl()">🔗 Share DLCD Record</button>
+    </div>
+  </nav>
+
+  <main class="monograph-shell">
+
+    <!-- MASTHEAD / TITLE PAGE -->
+    <header class="masthead-card">
+      <div class="masthead-overline">
+        <span class="masthead-badge">STATEWIDE HOUSING RULEMAKING ARCHIVE · OAR 660-047</span>
+        <span>DOCKET: MIDDLE HOUSING &amp; OREGON HOMES (HB 2258 / ORS 197A.300–197A.325)</span>
+      </div>
+
+      <h1 class="masthead-title">
+        Closing the Involuntary Vacancy Gap in Oregon Homes Rulemaking (OAR Chapter 660, Division 047)
+      </h1>
+      <p class="masthead-subtitle">
+        Public Comments, Proposed Regulatory Redlines, Agency Scope Dispositions, and Comparative Municipal Submissions on Housing Preservation, Utility Service Continuity, and ADA Title II Coordination
+      </p>
+
+      <div class="masthead-meta-grid">
+        <div>
+          <span class="meta-item-label">Author &amp; Committee Appointment</span>
+          <span class="meta-item-value">Annika Eriksson · Phase One MHOR RAC Member (1 of 4 Lived-Experience Representatives)</span>
+        </div>
+        <div>
+          <span class="meta-item-label">Rulemaking Authority</span>
+          <span class="meta-item-value">Land Conservation &amp; Development Commission (LCDC) · DLCD</span>
+        </div>
+        <div>
+          <span class="meta-item-label">Submission Span</span>
+          <span class="meta-item-value">April 7, 2026 – October 3, 2026 (5 Published Docket Waves)</span>
+        </div>
+        <div>
+          <span class="meta-item-label">Connected Municipal Research</span>
+          <span class="meta-item-value"><a href="oregon-city-accountability-research.html" style="color: var(--signal-teal);">Oregon City Accountability Compendium (Workstream 2)</a></span>
+        </div>
+      </div>
+
+      <div class="paradox-box">
+        <h3>Core Policy Thesis · The Involuntary Vacancy Paradox</h3>
+        <p>
+          While OAR Chapter 660, Division 047 establishes clear and objective rapid-approval pathways for new middle housing construction on <strong>"vacant"</strong> parcels (<code>OAR 660-047-0010(8)(h)</code>), the interim rule text contains <strong>no anti-displacement safeguard</strong> preventing municipal utility shutoffs, punitive <code>$300/day</code> code-enforcement fines, and clouded-title repair barriers from stripping occupied homes of habitability and converting Naturally Occurring Affordable Housing (NOAH) into "vacant" redevelopment land. Under Statewide Planning Goal 10 and the Oregon Housing Needs Analysis (OHNA), state land-use rules must distinguish genuine site availability from involuntary displacement manufactured through administrative stagnation.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem;">
+        <a class="btn-link" href="dlcd/2026-10-03_FORMAL_PUBLIC_COMMENT_MEMORANDUM_DLCD_DIVISION_047.pdf" target="_blank" rel="noopener">📄 Oct 3, 2026 Formal Memorandum (PDF)</a>
+        <a class="btn-link" href="dlcd/OAR_660_047_V5_Public_Comment_Eriksson.pdf" target="_blank" rel="noopener">📄 Sept 28/30 V5 Public Comment &amp; Redlines (PDF)</a>
+        <a class="btn-link" href="dlcd/Eriksson_July7_comment.pdf" target="_blank" rel="noopener">📄 July 7, 2026 LCDC Exhibit 3 (PDF)</a>
+        <a class="btn-link" style="background: var(--resonant-amber); color: #0F172A;" href="retrospective-justice-foreclosure-forensics.html">⚖ Foreclosure Aftermath, Baron Portfolio &amp; Frontier Law Monograph →</a>
+        <a class="btn-link secondary" href="why-paladin.html">🏛 Why PALADIN: Frontier Homesteader Law</a>
+        <a class="btn-link secondary" href="dlcd/RAC_roster_phase_one.pdf" target="_blank" rel="noopener">📋 Phase One RAC Official Roster (PDF)</a>
+        <a class="btn-link secondary" href="reports/Oregon_City_Public_Voices_and_Rulemaking_Impact.pdf" target="_blank" rel="noopener">📘 Julius AI Rulemaking Impact Audit (PDF)</a>
+      </div>
+
+      <div class="notice-box">
+        <strong>Evidentiary &amp; Scope Distinction:</strong> In accordance with the Oregon City Accountability Research Compendium's evidentiary standards, official DLCD rosters, published public-comment compilations, staff reports, and LCDC meeting packets are classified as <strong>Category A (Primary Administrative Records)</strong>. Statements within public comments and meeting summaries establish what concerns and policy proposals were formally placed before the Commission; they do not represent agency adjudication of individual property title or litigation claims.
+      </div>
+    </header>
+
+    <!-- SECTION 1: FIVE-WAVE RULEMAKING CHRONOLOGY -->
+    <section id="chronology" class="section-card teal-top">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Section 01 · Official Administrative Docket Record</span>
+          <h2 class="section-title">Five-Wave Rulemaking Chronology &amp; Agency Disposition (April–October 2026)</h2>
+        </div>
+        <span class="ev-badge ev-cat-a">Category A · Official DLCD Docket</span>
+      </div>
+
+      <p style="margin-bottom: 1rem; color: var(--ink-secondary); font-size: 0.95rem;">
+        Annika Eriksson was appointed to the Phase One Middle Housing and Oregon Homes Rulemaking Advisory Committee (MHOR RAC) as one of four lived-experience representatives statewide (<a href="dlcd/RAC_roster_phase_one.pdf" target="_blank" rel="noopener">Phase One RAC Roster, p. 1</a>). Across the seven-month rulemaking cycle, she submitted five documented waves of written public comments and regulatory redlines, culminating in explicit scope analysis by DLCD staff in the August 27–28, 2026 and October 22–23, 2026 LCDC commission packets.
+      </p>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="DLCD Division 47 Five-Wave Rulemaking Chronology">
+        <table class="scholarly-table">
+          <thead>
+            <tr>
+              <th>Docket Date</th>
+              <th>Submission / Proceeding</th>
+              <th>Core Policy &amp; Regulatory Proposals</th>
+              <th>Published DLCD / LCDC Record Location</th>
+              <th>Primary Artifact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Docket Date"><strong>Feb 18 – Jul 9, 2026</strong></td>
+              <td data-label="Submission / Proceeding">Phase One MHOR RAC Appointment &amp; Deliberations (Meetings 1–6)</td>
+              <td data-label="Core Policy &amp; Regulatory Proposals">Appointed as 1 of 4 lived-experience RAC members. Raised disability access, utility infrastructure barriers, and asynchronous written participation for disabled members facing housing instability.</td>
+              <td data-label="Published DLCD / LCDC Record Location">Phase One RAC Roster (p. 1); RAC Meeting 5 Summary (May 20, 2026); RAC Meeting 6 Summary (July 9, 2026, pp. 1–7).</td>
+              <td data-label="Primary Artifact">
+                <a class="btn-link" href="dlcd/RAC_roster_phase_one.pdf" target="_blank" rel="noopener">Roster PDF</a>
+                <a class="btn-link secondary" href="dlcd/RAC6_lived_experience_and_chair_response.pdf" target="_blank" rel="noopener">RAC 6 PDF</a>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Docket Date"><strong>Apr 7, 2026</strong></td>
+              <td data-label="Submission / Proceeding">Wave 1 Written Public Comment</td>
+              <td data-label="Core Policy &amp; Regulatory Proposals">Identified intersection of street/tree obligations, irregular property transfers, municipal code liens, and household financial hardship in infill contexts.</td>
+              <td data-label="Published DLCD / LCDC Record Location"><code>2.19.26-6.9.26_MHORHomes_PublicCommentReceived.pdf</code>, pp. 10–11.</td>
+              <td data-label="Primary Artifact">
+                <a class="btn-link secondary" href="reports/Oregon_City_Public_Voices_and_Rulemaking_Impact.pdf" target="_blank" rel="noopener">Audit p. 6</a>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Docket Date"><strong>May 14–15, 2026</strong></td>
+              <td data-label="Submission / Proceeding">Wave 2 Written RAC Comments (Meetings 1–4) &amp; Draft Rules v2 Redline</td>
+              <td data-label="Core Policy &amp; Regulatory Proposals">Submitted itemized written comments across RAC Meetings 1–4 and line-by-line redlined annotations on Division 47 Draft Rules Version 2.</td>
+              <td data-label="Published DLCD / LCDC Record Location"><code>2.19.26-6.9.26_MHORHomes_PublicCommentReceived.pdf</code>, pp. 27–31; Redlined Draft v2.</td>
+              <td data-label="Primary Artifact">
+                <a class="btn-link" href="dlcd/20260515_Div47_DraftRulesv2_Redlined.pdf" target="_blank" rel="noopener">v2 Redline PDF</a>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Docket Date"><strong>Jul 7, 2026</strong></td>
+              <td data-label="Submission / Proceeding">Wave 3 Formal Comment (<code>LCDC Exhibit 3 — Eriksson</code>)</td>
+              <td data-label="Core Policy &amp; Regulatory Proposals">4-page formal comment proposing: (1) 10-year involuntary-vacancy exclusion in <code>OAR 660-047-0010(6)(h)</code>; (2) continuous utility/waste service requirement in <code>0020(7)</code>; (3) solid-waste hardship exemption in <code>0030(3)</code>; and (4) socioeconomic/ADA/due-process impact statement.</td>
+              <td data-label="Published DLCD / LCDC Record Location">August 2026 Public Comment Compilation, pp. 5–8 (printed pp. 3–6); August 27–28 LCDC Packet, Attachment D, pp. 63–66.</td>
+              <td data-label="Primary Artifact">
+                <a class="btn-link" href="dlcd/Eriksson_July7_comment.pdf" target="_blank" rel="noopener">July 7 PDF</a>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Docket Date"><strong>Aug 27–28, 2026</strong></td>
+              <td data-label="Submission / Proceeding">DLCD Staff Scope Reception &amp; Response Matrix</td>
+              <td data-label="Core Policy &amp; Regulatory Proposals">DLCD staff summarized the lived-experience comment on housing loss, utility service continuity, and demolition-by-neglect, concluding that local utility shutoff and code-enforcement governance fell outside Division 47's statutory scope under HB 2258.</td>
+              <td data-label="Published DLCD / LCDC Record Location">August 27–28, 2026 LCDC Item 9 Staff Report, p. 10 (<code>August_staff_reception_and_scope_response.pdf</code>).</td>
+              <td data-label="Primary Artifact">
+                <a class="btn-link" href="dlcd/August_staff_reception_and_scope_response.pdf" target="_blank" rel="noopener">Staff Response PDF</a>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Docket Date"><strong>Sept 28 / Sept 30, 2026</strong></td>
+              <td data-label="Submission / Proceeding">Wave 4 Formal Public Comment on Interim Draft V5</td>
+              <td data-label="Core Policy &amp; Regulatory Proposals">8-page formal comment &amp; 4 specific OAR redlines (<code>0010(8)(h)</code>, <code>0020(8)(e)</code>, <code>0030(4)(c)</code>, and new <code>0015</code> Housing Preservation Standard), incorporating national proactive code compliance models (LA SCEP, Boston, San José, South Fulton) and Gresham/Gladstone regional case records.</td>
+              <td data-label="Published DLCD / LCDC Record Location">October 22–23, 2026 LCDC Staff Packet, Public Comments, pp. 30–37.</td>
+              <td data-label="Primary Artifact">
+                <a class="btn-link" href="dlcd/Eriksson_September_updated_comment.pdf" target="_blank" rel="noopener">Sept Docket PDF</a>
+                <a class="btn-link secondary" href="dlcd/OAR_660_047_V5_Public_Comment_Eriksson.pdf" target="_blank" rel="noopener">Typeset V5 PDF</a>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Docket Date"><strong>Oct 3, 2026</strong></td>
+              <td data-label="Submission / Proceeding">Wave 5 Consolidated Formal Public Comment Memorandum</td>
+              <td data-label="Core Policy &amp; Regulatory Proposals">Refined <code>OAR 660-047-0010(8)(h)</code> with an objective <strong>Continuous Record Ownership / Active Docket Filter</strong>, added Request 2 (Siting Standards Intersections), and added Request 3 (Statutory Backstop &amp; Formal Referral to OHCS / HAPO if LCDC declines jurisdiction).</td>
+              <td data-label="Published DLCD / LCDC Record Location">Formal Memorandum to Chair Allan Lazo &amp; LCDC Commissioners (Oct 3, 2026).</td>
+              <td data-label="Primary Artifact">
+                <a class="btn-link" href="dlcd/2026-10-03_FORMAL_PUBLIC_COMMENT_MEMORANDUM_DLCD_DIVISION_047.pdf" target="_blank" rel="noopener">Oct 3 Memo PDF</a>
+                <a class="btn-link secondary" href="dlcd/2026-10-03_FORMAL_PUBLIC_COMMENT_MEMORANDUM_DLCD_DIVISION_047.docx" download>DOCX</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice-box" style="margin-top: 0.5rem;">
+        <strong>Methodological Note on RAC Attendance Tables vs. Asynchronous Written Participation:</strong> Published DLCD synchronous webinar attendance tables (<a href="dlcd/RAC_attendance_tables_as_published.pdf" target="_blank" rel="noopener"><code>RAC_attendance_tables_as_published.pdf</code></a>) record live video roll-call presence at individual zoom sessions, where Annika Eriksson is marked "No" for live roll-call in the published tables. However, the official public-comment packets prove extensive <strong>asynchronous written participation</strong> across Meetings 1–6 (April 7, May 14, May 15, July 7, September 28/30, and October 3), demonstrating how disabled or housing-displaced committee members contributed substantive regulatory analysis outside synchronous webinar constraints.
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROPOSED OAR 660-047 REDLINE AMENDMENTS -->
+    <section id="redlines" class="section-card amber-top">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Section 02 · Proposed Regulatory Codification</span>
+          <h2 class="section-title">Specific Recommended Amendments &amp; Redlines to OAR Chapter 660, Division 047</h2>
+        </div>
+        <span class="ev-badge ev-cat-c">Policy &amp; Rulemaking Proposals</span>
+      </div>
+
+      <p style="margin-bottom: 1.25rem; color: var(--ink-secondary); font-size: 0.95rem;">
+        To align Division 047 with Statewide Planning Goal 10 (Housing) and ensure that expedited redevelopment tracks do not reward the involuntary displacement of existing low-income and disabled households, the September 28/30 and October 3, 2026 submissions proposed four codified amendments and one objective statutory backstop:
+      </p>
+
+      <!-- Redline 1 -->
+      <div class="redline-card">
+        <div class="redline-meta">
+          <span class="redline-rule-id">Amendment 1 · OAR 660-047-0010(8)(h) · Definition of "Vacant" (10-Year Anti-Displacement &amp; Continuous Ownership Filter)</span>
+          <span class="ev-badge ev-cat-a">LCDC Packet pp. 30–37</span>
+        </div>
+        <p class="redline-purpose">
+          <strong>Purpose:</strong> Prevent parcels cleared through municipal water shutoffs, punitive code-enforcement liens, or clouded-title repair deadlocks from being classified as "vacant" infill land, while providing an objective administrative filter grounded in continuous record ownership and active docketed proceedings.
+        </p>
+        <div class="redline-code">
+          (h) "Vacant" means a parcel or lot that has no developed residential structure, or meets the criteria of (A) through (D) below. <span class="redline-ins">However, a parcel or lot shall not be deemed vacant if a residential dwelling on the parcel was condemned, demolished, rendered uninhabitable, or removed within the preceding ten (10) years as a result of municipal utility termination, municipal code enforcement liens, administrative tax or lien foreclosures, an on-site septic or wastewater failure where repair permits or hardship assistance were withheld due to title defects, or unpermitted life-safety hazards arising during contested title proceedings, unless the displaced household vacated voluntarily with documented, verified relocation assistance and fair replacement housing. Temporary nonoccupancy, municipal utility disconnection, an administrative dangerous-building designation, or unresolved administrative gridlock—including pending municipal permit reviews, active title litigation, code enforcement appeals, or stalled hardship determinations—shall not, by itself, establish that a parcel or residential structure is "vacant" for the purposes of this division where an owner or bona fide occupant has maintained continuous legal interest or docketed administrative proceedings.</span>
+        </div>
+      </div>
+
+      <!-- Redline 2 -->
+      <div class="redline-card">
+        <div class="redline-meta">
+          <span class="redline-rule-id">Amendment 2 · OAR 660-047-0020(8)(e) · Public Facility Continuity Condition (24-Month Lookback)</span>
+          <span class="ev-badge ev-cat-a">LCDC Packet p. 35</span>
+        </div>
+        <p class="redline-purpose">
+          <strong>Purpose:</strong> Prevent a municipality or franchised utility from disconnecting essential water or sewer service to an existing disabled or low-income resident while simultaneously certifying that "adequate public facility capacity" exists to support rapid-track redevelopment on that same parcel.
+        </p>
+        <div class="redline-code">
+          <span class="redline-ins">(e) A local government shall not determine that public facility capacity is available or adequate to support an Oregon Homes development if the local government, special district, or franchised service provider has disconnected, terminated, or withheld essential water, sewer, or access services from a residential occupant of the subject property or parent parcel within the preceding twenty-four (24) months, absent an administrative record demonstrating access to an equitable hardship review, structured payment alternatives, and clear criteria for nondiscriminatory service restoration.</span>
+        </div>
+      </div>
+
+      <!-- Redline 3 -->
+      <div class="redline-card">
+        <div class="redline-meta">
+          <span class="redline-rule-id">Amendment 3 · OAR 660-047-0030(4)(c) · Solid Waste Storage Hardship Protection</span>
+          <span class="ev-badge ev-cat-a">LCDC Packet p. 35</span>
+        </div>
+        <p class="redline-purpose">
+          <strong>Purpose:</strong> Protect low-income households from compounding municipal nuisance citations and property liens when franchised waste collection has been suspended due to financial hardship.
+        </p>
+        <div class="redline-code">
+          <span class="redline-ins">(c) A local government administering standards under this division shall not impose a site development penalty, nuisance citation, or code-compliance lien related to solid waste storage on an occupant or parcel where franchised collection services have been suspended or denied due to financial hardship, provided the occupant is engaged in an active hardship process, mediation, or alternative collection plan.</span>
+        </div>
+      </div>
+
+      <!-- Redline 4 -->
+      <div class="redline-card">
+        <div class="redline-meta">
+          <span class="redline-rule-id">Amendment 4 · Proposed New Section OAR 660-047-0015 · Affirmative Housing Preservation Standard</span>
+          <span class="ev-badge ev-cat-a">LCDC Packet p. 35</span>
+        </div>
+        <p class="redline-purpose">
+          <strong>Purpose:</strong> Align Division 047 with national strategic code compliance models (Los Angeles SCEP, San José Project Hope, South Fulton Code Cares) by requiring pre-citation outreach and repair referrals before punitive enforcement that could culminate in condemnation or displacement.
+        </p>
+        <div class="redline-code">
+          <span class="redline-ins">OAR 660-047-0015 [Housing Preservation Standard]: Local governments implementing the provisions of this division shall prioritize strategic, compliance-oriented code enforcement over punitive citations, fees, and lien generation. Prior to initiating enforcement actions that could culminate in condemnation, demolition, or displacement, local jurisdictions must establish pre-citation outreach protocols, provide referrals to state and local home repair assistance programs, and implement compliance incentives aimed at preserving existing residential structures.</span>
+        </div>
+      </div>
+
+      <!-- Redline 5 / Fallback Referral -->
+      <div class="redline-card" style="border-left-color: var(--signal-teal);">
+        <div class="redline-meta">
+          <span class="redline-rule-id" style="color: #0F766E;">Amendment 5 · Inter-Agency Statutory Backstop, Safety Proviso &amp; Impact Matrix (Oct 3, 2026 Memorandum)</span>
+          <span class="ev-badge ev-cat-a">Oct 3 Memo § 2–3</span>
+        </div>
+        <p class="redline-purpose">
+          <strong>Purpose:</strong> Address DLCD staff's August 27–28, 2026 jurisdictional scope objection by establishing a formal inter-agency referral mechanism while preserving emergency municipal life-safety authority.
+        </p>
+        <div class="redline-code">
+          <span class="redline-ins">1. Statutory Referral Backstop: If LCDC concludes that directly regulating municipal nuisance enforcement or utility provider behavior exceeds its statutory authority under HB 2258, the Commission shall explicitly identify these jurisdictional limits in writing and formally refer the administrative displacement vectors (clouded-title repair exclusions, utility shutoffs, and punitive code liens) to Oregon Housing and Community Services (OHCS) and the Housing Accountability and Production Office (HAPO).<br>2. Emergency Life-Safety Proviso: Nothing in these clarifications shall obstruct, delay, or prevent necessary emergency municipal actions required to address an immediate, documented threat to public health or life-safety.<br>3. Supplemental Equity &amp; ADA Title II Impact Matrix: Publish a written RAC Comment Response Matrix reconciling Phase One lived-experience and ADA Title II (28 C.F.R. § 35.107) submissions prior to permanent rule adoption.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2.5: THE FORECLOSURE CRISIS AFTERMATH & BARON PORTFOLIO NEXUS -->
+    <section id="foreclosure-nexus" class="section-card teal-top">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Section 02B · Retrospective Justice Engine &amp; Systemic Foreclosure Forensics</span>
+          <h2 class="section-title">How Post-2008 Foreclosure Wreckage &amp; Distressed Portfolios Manufacture Municipal "Vacancy"</h2>
+        </div>
+        <span class="ev-badge ev-cat-a">Multi-Docket Forensic Bridge</span>
+      </div>
+
+      <p style="margin-bottom: 1rem; color: var(--ink-secondary); font-size: 0.95rem;">
+        As documented in Section 2 of the September 28/30 and October 3, 2026 rulemaking submissions, the "involuntary vacancy" crisis is not an isolated municipal code phenomenon—it is the downstream byproduct of unresolved post-2008 mortgage securitization defects, collapsed distressed-property investment portfolios (most notably the former <strong>Baron / Turning Leaf Homes / RenX / Crimson / Fite LLC</strong> network across 115+ Oregon dockets), institutional counsel side-switching, and unrecorded post-auction Sheriff's Deeds.
+      </p>
+
+      <div class="vault-grid" style="margin-bottom: 1.25rem;">
+        <div class="vault-card teal">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Ecumenical Monograph</span>
+            <h4>Retrospective Justice Engine &amp; Former Baron Portfolio Forensics (2011–2026)</h4>
+            <p>Interactive multi-county docket register (Clackamas, Multnomah, Washington, Yamhill), the <em>Brandrup</em> / ORPC 1.9 side-switching audit, USBC Chapter 11 collapse wave (<code>18-30038-tmb11</code>), and parallel municipal enforcement cases (<em>Fitch v. Turning Leaf Homes</em>, <em>BNYM v. Dysinger</em>, <em>Kelvin &amp; Dunlap v. Oregon City, Roberts, Busch &amp; Mueller</em>).</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="retrospective-justice-foreclosure-forensics.html">Open Full Foreclosure &amp; Baron Monograph →</a>
+            <a class="btn-link secondary" href="foreclosure_commons/Baron_Entity_Litigation_Tracker_Master.xlsx" download>Master 6-Sheet Tracker (.xlsx)</a>
+          </div>
+        </div>
+
+        <div class="vault-card amber">
+          <div>
+            <span class="ev-badge ev-cat-b" style="margin-bottom: 0.4rem;">Legal Scholarship &amp; Notes</span>
+            <h4>Excerpts of Iniquity, Chicago Gentrification &amp; Broken-Windows Nuisance Abatement</h4>
+            <p>Full-text treatises and research notes by <strong>Kelli Dudley</strong> (<em>An Excerpt of Iniquity</em> &amp; <em>Without Due Process of Law: Deprivation and Gentrification in Chicago</em>) and <strong>Shane Diller</strong> (<em>Is Nuisance Abatement Broken Windows Policing</em>), establishing how foreclosure court triage and municipal building courts strip title from low-income homeowners.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="foreclosure_commons/An_Excerpt_of_Iniquity_Kelli_Dudley.pdf" target="_blank" rel="noopener">Excerpt of Iniquity PDF</a>
+            <a class="btn-link secondary" href="foreclosure_commons/Without_Due_Process_Deprivation_and_Gentrification_Chicago_Kelli_Dudley.pdf" target="_blank" rel="noopener">Chicago Gentrification PDF</a>
+            <a class="btn-link secondary" href="foreclosure_commons/Is_Nuisance_Abatement_Broken_Windows_Policing_Shane_Diller.pdf" target="_blank" rel="noopener">Broken Windows PDF</a>
+          </div>
+        </div>
+
+        <div class="vault-card">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Frontier Law &amp; PALADIN Suite</span>
+            <h4>Why PALADIN Exists: Frontier Homesteader Survival, The Evidence Gate &amp; Privity Paradox</h4>
+            <p>How 19th-century homesteader recording acts confront 21st-century RMBS abstraction; the 6 record-first pro se tools; the interactive Privity Paradox jurisdiction map; and the 3,295-record searchable legal archive.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="why-paladin.html">Frontier Law Manifesto →</a>
+            <a class="btn-link secondary" href="paladin.html">PALADIN Suite</a>
+            <a class="btn-link secondary" href="privity-paradox.html">Privity Paradox</a>
+            <a class="btn-link secondary" href="library.html">Archive (3,295)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMPARATIVE RECORD & MUNICIPAL CLASH -->
+    <section id="record-clash" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Section 03 · Cross-Jurisdictional Rulemaking Audit</span>
+          <h2 class="section-title">Comparative Analysis of Division 47 Public Comments: Lived Experience vs. Municipal &amp; County Submissions</h2>
+        </div>
+        <span class="ev-badge ev-cat-b">Category B · Comparative Docket Audit</span>
+      </div>
+
+      <p style="margin-bottom: 1rem; color: var(--ink-secondary); font-size: 0.95rem;">
+        A rigorous review of the 203-page DLCD Phase One Public Comment Compilation reveals how other Oregon local governments, utilities, and housing advocates addressed the exact regulatory intersections raised in Annika Eriksson's submissions—most notably <strong>Washington County's explicit warning</strong> that the "vacant" lot requirement discourages retention of existing affordable homes, contrasted against the <strong>City of Oregon City's</strong> lobbying for broad municipal utility and public-facility gatekeeping discretion.
+      </p>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Comparative Analysis of DLCD Division 47 Public Comments">
+        <table class="scholarly-table">
+          <thead>
+            <tr>
+              <th>Commenting Entity</th>
+              <th>Compilation / Packet Citation</th>
+              <th>Substantive Rulemaking Position</th>
+              <th>Alignment / Contrast with Lived-Experience Record</th>
+              <th>Primary PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Commenting Entity"><strong>Washington County Dept. of Land Use &amp; Transportation</strong></td>
+              <td data-label="Citation">Aug 2026 Compilation, pp. 195–199 (printed pp. 193–197)</td>
+              <td data-label="Substantive Position">Explicitly warns LCDC that Division 047's <em>"vacant-lot requirement can discourage retention of existing, typically more affordable homes"</em> and notes accessible/adaptable unit parking exceptions.</td>
+              <td data-label="Alignment / Contrast"><span class="ev-badge ev-cat-a">Direct Corroboration</span> Institutional county planning confirmation that the interim "vacant" definition creates a perverse incentive against preserving Naturally Occurring Affordable Housing (NOAH).</td>
+              <td data-label="Primary PDF"><a class="btn-link" href="dlcd/Washington_County_preservation_comment.pdf" target="_blank" rel="noopener">WashCo PDF</a></td>
+            </tr>
+            <tr>
+              <td data-label="Commenting Entity"><strong>City of Oregon City</strong></td>
+              <td data-label="Citation">July 31, 2026 Comment · Compilation pp. 80–84 (printed pp. 78–82)</td>
+              <td data-label="Substantive Position">Supports objective trash-enclosure rules, demands that public-facilities/traffic requirements be resolved before permit issuance, and advocates for preserving franchise utility easements and local service-connection gatekeeping.</td>
+              <td data-label="Alignment / Contrast"><span class="ev-badge ev-adverse">Direct Institutional Clash</span> Confirms that utility capacity and solid-waste storage are core Division 47 subjects, while lobbying for unchecked municipal facility gatekeeping without any service-continuity safeguard for existing residents.</td>
+              <td data-label="Primary PDF"><a class="btn-link" href="dlcd/Oregon_City_July31_rulemaking_comment.pdf" target="_blank" rel="noopener">Oregon City PDF</a></td>
+            </tr>
+            <tr>
+              <td data-label="Commenting Entity"><strong>Mayor Alex Johnson II (City of Albany)</strong></td>
+              <td data-label="Citation">Aug 2026 Compilation · Focused Exhibit</td>
+              <td data-label="Substantive Position">Challenges the structural balance of the Rulemaking Advisory Committee and raises procedural concerns regarding how local operational and community realities are weighed.</td>
+              <td data-label="Alignment / Contrast"><span class="ev-badge ev-cat-b">Procedural Complement</span> Corroborates structural governance concerns regarding how RAC feedback is translated into draft rule text.</td>
+              <td data-label="Primary PDF"><a class="btn-link" href="dlcd/Albany_RAC_structure_comment.pdf" target="_blank" rel="noopener">Albany PDF</a></td>
+            </tr>
+            <tr>
+              <td data-label="Commenting Entity"><strong>City of Portland</strong></td>
+              <td data-label="Citation">Aug 2026 Compilation, pp. 48–60 (printed pp. 46–58)</td>
+              <td data-label="Substantive Position">Urges building-size caps to encourage smaller, less expensive housing; identifies water, sewer, stormwater, and solid-waste collection as core facilities; flags mobility-device obstruction risks; requests clarity on "vacant" definition.</td>
+              <td data-label="Alignment / Contrast"><span class="ev-badge ev-cat-b">Strong Topical Overlap</span> Confirms that mobility/ADA site access, water/sewer/waste infrastructure, and the "vacant" definition are central to Division 47.</td>
+              <td data-label="Primary PDF"><a class="btn-link secondary" href="dlcd/Division_47_relevance_report.docx" download>Relevance Audit</a></td>
+            </tr>
+            <tr>
+              <td data-label="Commenting Entity"><strong>Habitat for Humanity of Oregon</strong></td>
+              <td data-label="Citation">Aug 2026 Compilation, pp. 19–20 (printed pp. 17–18)</td>
+              <td data-label="Substantive Position">Supports Division 47 as a route to smaller, permanently affordable, single-story, fully accessible homes supporting aging in place.</td>
+              <td data-label="Alignment / Contrast"><span class="ev-badge ev-cat-a">Complementary</span> Reinforces that Oregon Homes must deliver accessible, affordable shelter for disabled and aging Oregonians, not merely raw unit counts.</td>
+              <td data-label="Primary PDF"><a class="btn-link secondary" href="dlcd/Division_47_relevance_report.docx" download>Relevance Audit</a></td>
+            </tr>
+            <tr>
+              <td data-label="Commenting Entity"><strong>League of Oregon Cities (LOC) &amp; Assoc. of Oregon Counties (AOC)</strong></td>
+              <td data-label="Citation">Aug 2026 Compilation, pp. 66–74 (printed pp. 64–72)</td>
+              <td data-label="Substantive Position">Requests that franchise utility easements and solid-waste collection be expressly addressed in Division 47 and submits statutory "vacant" redlines.</td>
+              <td data-label="Alignment / Contrast"><span class="ev-badge ev-cat-b">Scope Confirmation</span> Demonstrates that solid-waste operations and utility access are squarely inside Division 47's operational scope.</td>
+              <td data-label="Primary PDF"><a class="btn-link secondary" href="dlcd/Division_47_relevance_report.docx" download>Relevance Audit</a></td>
+            </tr>
+            <tr>
+              <td data-label="Commenting Entity"><strong>City of Sherwood &amp; OMEU</strong></td>
+              <td data-label="Citation">Aug 2026 Compilation, pp. 106–107 &amp; pp. 163–167</td>
+              <td data-label="Substantive Position">Sherwood warns against rule designs that render homes nonconforming or uninsurable; Oregon Municipal Electric Utilities Assoc. emphasizes utility safety/reliability and accessible parking exceptions.</td>
+              <td data-label="Alignment / Contrast"><span class="ev-badge ev-cat-b">Structural Analogy</span> Confirms that state land-use rules must account for downstream financing, insurance, utility safety, and disability accessibility consequences.</td>
+              <td data-label="Primary PDF"><a class="btn-link secondary" href="dlcd/Division_47_relevance_report.docx" download>Relevance Audit</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FULL TEXT OF FORMAL PUBLIC COMMENTS (SEARCHABLE DISCLOSURES) -->
+    <section id="full-memoranda" class="section-card teal-top">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Section 04 · Full Primary Text Archive</span>
+          <h2 class="section-title">Complete Text of Formal Public Comment Memoranda &amp; Relevance Audit</h2>
+        </div>
+        <span class="ev-badge ev-cat-a">Searchable Full-Text Disclosures</span>
+      </div>
+
+      <p style="margin-bottom: 1.25rem; color: var(--ink-secondary); font-size: 0.95rem;">
+        Expand the disclosures below to read, search, or print the complete text of Annika Eriksson's formal submissions to the Land Conservation and Development Commission (`OAR 660-047` V5 Public Comment, October 3, 2026 Consolidated Memorandum, and the Phase One Comparative Relevance Audit).
+      </p>
+
+      <!-- DISCLOSURE 1: SEPT 28/30 V5 FORMAL PUBLIC COMMENT -->
+      <details class="audit-disclosure" open>
+        <summary>
+          <span>1. Formal Public Comment on OAR Chapter 660, Division 047 Interim Draft V5 (Sept 28 / Updated Sept 30, 2026 · LCDC Oct Packet pp. 30–37)</span>
+        </summary>
+        <div class="disclosure-body">
+          <p><strong>TO:</strong> Chair Allan Lazo and Members of the Land Conservation and Development Commission (LCDC)<br>
+          <strong>FROM:</strong> Annika Eriksson, Phase One MHOR Homes RAC Member (Lived Experience)<br>
+          <strong>DATE:</strong> September 28, 2026 (Updated September 30, 2026)<br>
+          <strong>RE:</strong> Public Comment on OAR Chapter 660, Division 047 Interim Draft (V5, September 2026) — Closing the Involuntary Vacancy Gap, Preserving Naturally Occurring Affordable Housing, and Addressing Rulemaking Advisory Committee Record Deficiencies</p>
+
+          <h3>Executive Summary</h3>
+          <p>I serve as a lived-experience committee member on the Phase One Middle Housing and Oregon Homes Rulemaking Advisory Committee (MHOR RAC) and reside in Oregon City. I submit this formal public comment on the interim Version 5 draft of OAR Chapter 660, Division 047, promulgated pursuant to ORS 197A.300–197A.325.</p>
+          <p>I strongly support the statutory mandate of the Oregon Homes program to expand diverse, accessible, and attainable housing options across Oregon. However, this comment addresses a critical structural defect running throughout the interim draft:</p>
+          <blockquote>
+            <strong>The Involuntary Vacancy Paradox:</strong> While Division 047 establishes clear and objective standards to approve new middle housing construction on "vacant" parcels, it contains zero safeguards to prevent municipal code enforcement, franchised utility shutoffs, and institutional loan-servicer inertia from systematically stripping occupied homes of habitability and manufacturing "vacant" land through administrative displacement.
+          </blockquote>
+          <p>Under Statewide Planning Goal 10 (Housing) and the Oregon Housing Needs Analysis (OHNA), housing preservation is an indispensable component of housing supply. When municipal code enforcement operates punitively—levying $300/day nuisance fines, cutting off domestic water, refusing disability accommodations, and attaching property liens rather than assisting with structural compliance—it actively destroys Naturally Occurring Affordable Housing (NOAH). Treating land cleared through municipal pressure and clouded title as "vacant" infill land manufactures a paper gain in housing production while masking a severe, unrecorded net loss in actual shelter.</p>
+
+          <h3>Section 1: Proactive Code Compliance as an Essential Supply Strategy</h3>
+          <h4>1.1 The National Scale of Preventable Housing Loss</h4>
+          <p>The Center for Community Progress (CCP) estimates that the United States loses between 350,000 and 400,000 housing units each year to physical deterioration, demolition, and severe weather. New construction alone cannot close Oregon's housing deficit if the state's land use and planning rules ignore preventable attrition. As the CCP's <em>Code Enforcement Training Guide</em> (November 2025) emphasizes:</p>
+          <blockquote>
+            "The traditional approach to code enforcement is due for urgent review and reevaluation… a shift to strategic code compliance yields outcomes that are more equitable, effective, and efficient [supporting] resiliency, housing security, neighborhood safety, and racial and economic justice."
+          </blockquote>
+          <h4>1.2 Documented Municipal Success Models</h4>
+          <ul>
+            <li><strong>Los Angeles Systematic Code Enforcement Program (SCEP):</strong> Inspects approximately 880,000 multifamily units every four years under LAMC § 161.101 et seq. Over its history, SCEP has resolved more than 1.5 million habitability violations and catalyzed $1.3 billion in private reinvestment into existing housing stock.</li>
+            <li><strong>Boston Proactive Rental Inspection Ordinance (City Code CBC 9-1.3):</strong> Brought over 133,000 rental units onto a formal registry, shifting routine oversight from 98% complaint-driven to systematic habitability prevention.</li>
+            <li><strong>San José Proactive Rental Inspection (Project Hope):</strong> Closed 2,121 code violations in 2024 (over 90% within 150 days) under San José Municipal Code Chapter 17.20 to <em>"prevent the decline and deterioration of aging rental stock, reduce blight conditions, and reduce likelihood of complaint-based evictions."</em></li>
+            <li><strong>City of South Fulton Code Cares Program:</strong> Provides direct physical assistance to seniors (aged 65+) and residents with disabilities facing maintenance hurdles, prioritizing physical solutions over fines, fees, and liens (ICC 2025 Community Service Award).</li>
+            <li><strong>Louisville, KY &amp; Providence, RI Initiatives:</strong> Restructured municipal enforcement in partnership with CCP technical assistance to replace rapid financial penalties with pre-citation warnings, repair navigation, and proactive habitability grants.</li>
+          </ul>
+
+          <h3>Section 2: Regional Evidence — Clouded Title, Servicer Inertia, and Infrastructure Collapse</h3>
+          <h4>2.1 The Servicer Limbo and Patchwork Municipal Code Trap</h4>
+          <ol>
+            <li>When institutional loan servicers or debt buyers encounter procedural defects, uncollectible debts, or standing challenges in judicial foreclosure dockets, they routinely refuse to invest in basic structural upkeep or habitability repairs, yet aggressively maintain encumbrances that cloud title.</li>
+            <li>Successor owners, low-income purchasers, or bona fide occupants seeking to maintain the residence are stripped of clear record title. Consequently, they are disqualified from obtaining standard municipal building permits, cannot secure licensed contractor financing, and are barred from accessing state weatherization and repair assistance programs.</li>
+            <li>Municipal code enforcement, operating under rigid complaint-based models, does not distinguish between an absent, noncompliant institutional servicer and an occupant attempting to preserve the home. Instead, municipalities levy escalating nuisance fines ($300/day), administrative liens, and utility shutoffs directly against the property.</li>
+          </ol>
+          <h4>2.2 Case Record: Title Cloud and Infrastructure Collapse on SE Pipeline Road (Gresham)</h4>
+          <p>On SE Pipeline Road in Gresham, two adjacent residential properties have been subjected to foreclosure proceedings. In Multnomah County Circuit Court Case No. <code>24CV02984</code> (<em>The Bank of New York Mellon v. Janice Dysinger et al.</em>), the lender prosecuted a judicial foreclosure action naming the occupant as a defendant. On the adjacent property, an on-site septic system failed, causing severe structural settling; however, the wastewater failure could not be permitted or repaired because municipal and county environmental permits strictly require clear, unclouded title. Under the interim V5 draft of Division 047, if either property is ultimately demolished or condemned, the resulting parcel becomes "vacant" under OAR 660-047-0010(8)(h) and eligible for expedited middle housing redevelopment.</p>
+          <h4>2.3 Case Record: Life-Safety Failure Under Contested Title at 635 Fairfield (Gladstone)</h4>
+          <p>At 635 Fairfield Street in Gladstone, an entire family required emergency hospitalization and hyperbaric treatment for acute carbon monoxide poisoning resulting from an ad hoc furnace repair and unvented gas appliance usage during protracted foreclosure litigation and procedural conveyance anomalies (<em>Fitch v. Turning Leaf Homes</em>, Clackamas County Circuit Court). When residents are locked out of conventional contractor permitting and proactive municipal repair assistance due to title limbo, reactive code enforcement and title displacement transform an otherwise viable single-family dwelling into an acute life-safety emergency.</p>
+          <h4>2.4 The Institutional Safety Net Failure: Structural Exclusion from Legal Defense and Repair</h4>
+          <p>While state policy assumes low-income Oregonians can contest wrongful liens or title clouds through legal aid, legal aid housing resources are almost exclusively triaged to short-turnaround residential eviction defense (ORS Chapter 90). Simultaneously, publicly funded home repair and weatherization programs administered through OHCS and local agencies strictly require clear, unencumbered record title—leaving homeowners trapped between complex title clouds and municipal code penalties.</p>
+
+          <h3>Section 3: The DLCD Record Clash — Oregon City Public Comments vs. Lived Experience</h3>
+          <p>While my July 7, 2026 submission (Compilation pp. 5–8) documented how utility shutoffs and $300/day nuisance fines displace vulnerable residents, the City of Oregon City's July 31, 2026 comment (Compilation pp. 80–84) advocated for broad municipal discretion over "public facility adequacy," preservation of franchised utility monopolies, and unchecked local gatekeeping without requiring service-continuity protections for existing occupants.</p>
+
+          <h3>Section 4: ADA Title II Coordination Deficiencies and Due Process Failures</h3>
+          <p>Under Title II of the Americans with Disabilities Act (28 C.F.R. Part 35) and 28 C.F.R. § 35.107, public entities employing 50 or more persons must designate an ADA Coordinator and adopt grievance procedures. Recent public records disclosures from the City of Oregon City (PRR Reference # R001464-092926, Sept 29, 2026) establish that when residents request to speak with a single point of contact regarding disability accommodations and safety violations, the City has no responsive policy—leading directly to administrative default, crippling fines, and water shutoffs.</p>
+        </div>
+      </details>
+
+      <!-- DISCLOSURE 2: OCT 3, 2026 CONSOLIDATED FORMAL MEMORANDUM -->
+      <details class="audit-disclosure">
+        <summary>
+          <span>2. Consolidated Formal Public Comment Memorandum (October 3, 2026 · Objective Continuous-Ownership Filter &amp; Statutory Referral Backstop)</span>
+        </summary>
+        <div class="disclosure-body">
+          <p><strong>TO:</strong> Chair Allan Lazo &amp; Members of the Land Conservation and Development Commission<br>
+          <strong>DATE:</strong> October 3, 2026<br>
+          <strong>FROM:</strong> Annika Eriksson, MHOR RAC Member (Phase One Lived Experience Representative)<br>
+          <strong>DOCKET:</strong> OAR 660-047 (Interim Draft Version 5, Sept. 22, 2026)<br>
+          <strong>SUBJECT:</strong> Prioritizing Housing Preservation, Clarifying "Vacant" Eligibility, and Addressing Unresolved Equity Concerns</p>
+
+          <h3>1. Statement of Interest &amp; Firsthand Context</h3>
+          <p>As a Phase One Rulemaking Advisory Committee (RAC) member appointed to represent lived experience, I strongly support the core mandate of House Bill 2258 (ORS 197A.300–197A.325) to safely expand and accelerate Oregon's attainable housing supply. My policy concerns arise directly from my firsthand experience navigating water-service loss, severe financial hardship, and municipal code enforcement actions while simultaneously defending my legal interest in my primary residence. I am not requesting that LCDC adjudicate my individual property title or determine liability in my personal case; rather, I am highlighting a structural gap where code enforcement, utility disconnections, and administrative delays intersect with the definition of developable "vacant" land.</p>
+
+          <h3>2. Prioritized Regulatory Requests &amp; Clarifications</h3>
+          <h4>Request 1: Clarify the Definition of "Vacant" — OAR 660-047-0010(8)(h)</h4>
+          <blockquote>
+            Temporary nonoccupancy, municipal utility disconnection, an administrative dangerous-building designation, or unresolved administrative gridlock—including pending municipal permit reviews, code enforcement appeals, or stalled hardship determinations—shall not, by itself, establish that a parcel or residential structure is "vacant" for the purposes of this division. No parcel shall be deemed vacant for rapid-track development under this division if its eligibility was manufactured through local regulatory overreach, retaliatory enforcement, or bad-faith title clouding during pending or active property rights disputes.
+          </blockquote>
+          <p><strong>Objective Standards &amp; Continuous Ownership Filter:</strong> Where an owner or bona fide occupant has maintained continuous legal interest, active municipal permit applications, or docketed administrative/code appeals throughout the disruption period, the parcel should not be classified as "vacant" for accelerated infill redevelopment until those proceedings reach final resolution.</p>
+
+          <h4>Request 2: Evaluate Siting Standards Intersections — OAR 660-047-0020 &amp; 0040</h4>
+          <p>I request that DLCD staff investigate and explicitly document how municipal utility collections, lien attachments, and structural repair grant criteria (which frequently require unencumbered title) impact a household's ability to remain compliant with local habitability codes.</p>
+
+          <h4>Request 3: Commission Authority &amp; Safety Proviso (Fallback Request)</h4>
+          <ul>
+            <li><strong>Statutory Backstop:</strong> If LCDC concludes that directly regulating municipal nuisance enforcement or utility provider behavior exceeds its statutory authority under this specific land-use rulemaking, I request that the Commission explicitly identify these jurisdictional limits in writing and formally refer the displacement vectors identified in this memorandum to the appropriate legislative or agency body (such as OHCS or the Housing Accountability and Production Office).</li>
+            <li><strong>Safety Proviso:</strong> None of the recommendations or clarifications requested in this memorandum are intended to obstruct, delay, or prevent necessary emergency municipal actions required to address an immediate, documented threat to public health or life-safety.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- DISCLOSURE 3: RAC RECORD & RELEVANCE REPORT -->
+      <details class="audit-disclosure">
+        <summary>
+          <span>3. Phase One RAC Meeting Synthesis &amp; Relevance Audit (Meetings 1–6 Equity &amp; Lived-Experience Record)</span>
+        </summary>
+        <div class="disclosure-body">
+          <h3>Synthesis of Phase One RAC Meetings 1–6</h3>
+          <ul>
+            <li><strong>Meeting 1 (February 18, 2026):</strong> The RAC's stated equity framework asked how siting/design affect people by income and disability, which groups have held influence, and what foreseeable consequences the rules may create. Comments recognized that older neighborhoods with missing sidewalks create safety barriers and utility infrastructure can delay housing.</li>
+            <li><strong>Meeting 2 (March 11, 2026):</strong> RAC members elevated the need for wheelchair-accessible housing and site access to buildings. DLCD responded that building access on the site was within scope, and the summary noted that safety and <em>prevention of future displacement</em> were examples of standards for which variances may not be appropriate.</li>
+            <li><strong>Meeting 3 (April 1, 2026):</strong> RAC members again raised ADA access in lot design and access to buildings.</li>
+            <li><strong>Meeting 4 (April 29, 2026):</strong> RAC members discussed the tension between uniformity and local circumstances, including public infrastructure and utility connections; the group was majority "thumbs sideways" on the draft.</li>
+            <li><strong>Meeting 5 (May 20, 2026):</strong> A RAC member noted that 2,200-square-foot units could be too large to be affordable, and called for equitable access and ADA considerations in the housing-cost impact statement or across all three impact statements (<a href="dlcd/RAC5_summary.pdf" target="_blank" rel="noopener"><code>RAC5_summary.pdf</code></a>).</li>
+            <li><strong>Meeting 6 (July 9, 2026):</strong> A participant reported feeling unheard and disconnected because discussions focused on setbacks and neighborhood impacts while giving inadequate attention to people facing housing instability and homelessness, asking for more meaningful lived-experience inclusion (<a href="dlcd/RAC6_lived_experience_and_chair_response.pdf" target="_blank" rel="noopener"><code>RAC6_lived_experience_and_chair_response.pdf</code></a>).</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 5: PRIMARY EXHIBIT & DOWNLOAD VAULT -->
+    <section id="exhibit-vault" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Section 05 · Reproducible Source Archive</span>
+          <h2 class="section-title">Primary DLCD Division 47 Rulemaking Exhibit &amp; Document Vault</h2>
+        </div>
+        <span class="ev-badge ev-cat-a">SHA-256 Verified Originals</span>
+      </div>
+
+      <p style="margin-bottom: 1rem; color: var(--ink-secondary); font-size: 0.95rem;">
+        Every primary comment, redline, official DLCD staff report, RAC meeting summary, and municipal comparator exhibit cited on this page is archived below for direct download and independent verification.
+      </p>
+
+      <div class="vault-grid">
+        <div class="vault-card teal">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Wave 5 · Oct 3, 2026</span>
+            <h4>Consolidated Formal Public Comment Memorandum</h4>
+            <p>Refined OAR 660-047-0010(8)(h) Continuous Ownership Filter, Siting Intersections, Statutory Referral Backstop, and Regional Case Appendix.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="dlcd/2026-10-03_FORMAL_PUBLIC_COMMENT_MEMORANDUM_DLCD_DIVISION_047.pdf" target="_blank" rel="noopener">PDF (243 KB)</a>
+            <a class="btn-link secondary" href="dlcd/2026-10-03_FORMAL_PUBLIC_COMMENT_MEMORANDUM_DLCD_DIVISION_047.docx" download>DOCX</a>
+            <a class="btn-link secondary" href="dlcd/2026-10-03_FORMAL_PUBLIC_COMMENT_MEMORANDUM_DLCD_DIVISION_047.md" target="_blank" rel="noopener">Markdown</a>
+          </div>
+        </div>
+
+        <div class="vault-card teal">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Wave 4 · Sept 28/30, 2026</span>
+            <h4>Formal Public Comment on Interim Draft V5 (LCDC Oct Packet pp. 30–37)</h4>
+            <p>8-page submission &amp; 4 codified redlines (Vacant definition, 24-month utility continuity, solid-waste protection, and Section 0015 Housing Preservation).</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="dlcd/Eriksson_September_updated_comment.pdf" target="_blank" rel="noopener">LCDC Packet Extract PDF</a>
+            <a class="btn-link secondary" href="dlcd/OAR_660_047_V5_Public_Comment_Eriksson.pdf" target="_blank" rel="noopener">Typeset V5 PDF</a>
+            <a class="btn-link secondary" href="dlcd/OAR_660_047_V5_Public_Comment_Eriksson.docx" download>DOCX</a>
+          </div>
+        </div>
+
+        <div class="vault-card teal">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Wave 3 · July 7, 2026</span>
+            <h4>LCDC Exhibit 3 — Eriksson (Aug Compilation pp. 5–8)</h4>
+            <p>4-page formal submission introducing the 10-year involuntary vacancy exclusion, utility continuity requirement, and waste hardship exemption.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="dlcd/Eriksson_July7_comment.pdf" target="_blank" rel="noopener">July 7 Exhibit PDF (2.9 MB)</a>
+          </div>
+        </div>
+
+        <div class="vault-card teal">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Wave 2 · May 15, 2026</span>
+            <h4>OAR 660-047 Draft Rules Version 2 Redlined Submission</h4>
+            <p>Line-by-line annotated redline of DLCD's Version 2 Draft Rules submitted during Phase One RAC deliberations.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="dlcd/20260515_Div47_DraftRulesv2_Redlined.pdf" target="_blank" rel="noopener">Draft v2 Redline PDF (202 KB)</a>
+          </div>
+        </div>
+
+        <div class="vault-card amber">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Agency Response · Aug 27–28, 2026</span>
+            <h4>DLCD Staff Scope Reception &amp; Response Report</h4>
+            <p>August LCDC Item 9 Staff Report (p. 10) summarizing the housing loss, utility service continuity, and demolition-by-neglect comments and stating staff's statutory scope position.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="dlcd/August_staff_reception_and_scope_response.pdf" target="_blank" rel="noopener">Staff Scope Report PDF (1.4 MB)</a>
+            <a class="btn-link secondary" href="dlcd/October7_penalty_proposal_staff_report.pdf" target="_blank" rel="noopener">Oct 7 Staff Report PDF</a>
+          </div>
+        </div>
+
+        <div class="vault-card amber">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Comparator · Aug 7, 2026</span>
+            <h4>Washington County Preservation Comment &amp; Oregon City July 31 Comment</h4>
+            <p>Washington County's warning that the vacant-lot rule discourages retention of existing affordable homes (pp. 193–197) vs. Oregon City's facility gatekeeping submission (pp. 80–84).</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="dlcd/Washington_County_preservation_comment.pdf" target="_blank" rel="noopener">Washington County PDF</a>
+            <a class="btn-link secondary" href="dlcd/Oregon_City_July31_rulemaking_comment.pdf" target="_blank" rel="noopener">Oregon City PDF</a>
+            <a class="btn-link secondary" href="dlcd/Albany_RAC_structure_comment.pdf" target="_blank" rel="noopener">Albany Mayor PDF</a>
+          </div>
+        </div>
+
+        <div class="vault-card">
+          <div>
+            <span class="ev-badge ev-cat-a" style="margin-bottom: 0.4rem;">Official Committee Records</span>
+            <h4>Phase One RAC Roster, Meeting Summaries &amp; Draft Rule Versions</h4>
+            <p>Official Phase One RAC Roster, Meeting 5 &amp; 6 Summaries, Lived-Experience Chair Response, Attendance Tables, and Draft Rules v5 &amp; v6.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="dlcd/RAC_roster_phase_one.pdf" target="_blank" rel="noopener">RAC Roster PDF</a>
+            <a class="btn-link secondary" href="dlcd/RAC6_lived_experience_and_chair_response.pdf" target="_blank" rel="noopener">RAC 6 Lived Exp PDF</a>
+            <a class="btn-link secondary" href="dlcd/RAC5_summary.pdf" target="_blank" rel="noopener">RAC 5 PDF</a>
+            <a class="btn-link secondary" href="dlcd/Div47_draft_v5_September22.pdf" target="_blank" rel="noopener">Draft v5 PDF</a>
+            <a class="btn-link secondary" href="dlcd/Div47_draft_v6_October8.pdf" target="_blank" rel="noopener">Draft v6 PDF</a>
+          </div>
+        </div>
+
+        <div class="vault-card">
+          <div>
+            <span class="ev-badge ev-cat-b" style="margin-bottom: 0.4rem;">Julius AI Synthesis &amp; Relevance Audit</span>
+            <h4>Oregon City Public Voices &amp; Rulemaking Impact Study + Workbook</h4>
+            <p>Complete forensic evaluation of Annika Eriksson's DLCD rulemaking record, comparative comment analysis, and SHA-256 source manifest.</p>
+          </div>
+          <div class="vault-links">
+            <a class="btn-link" href="reports/Oregon_City_Public_Voices_and_Rulemaking_Impact.pdf" target="_blank" rel="noopener">Impact Report PDF</a>
+            <a class="btn-link secondary" href="reports/Oregon_City_Public_Voices_Research_Workbook.xlsx" download>Workbook XLSX</a>
+            <a class="btn-link secondary" href="dlcd/Division_47_relevance_report.docx" download>Relevance Audit DOCX</a>
+            <a class="btn-link secondary" href="dlcd/source_manifest.json" target="_blank" rel="noopener">SHA-256 JSON</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="monograph-footer">
+      <div>OREGON DLCD / LCDC DIVISION 47 PUBLIC COMMENT &amp; RULEMAKING ARCHIVE · ANNIKA ERIKSSON (PHASE ONE MHOR RAC MEMBER)</div>
+      <div style="margin-top: 0.35rem;">
+        <a href="oregon-city-accountability-research.html" style="color: var(--signal-teal); text-decoration: none; font-weight: 600;">← Return to Oregon City Accountability Research Compendium</a>
+        &nbsp;·&nbsp;
+        <a href="citizen-grievance-registry.html" style="color: var(--signal-teal); text-decoration: none;">Citizen Grievance Registry</a>
+        &nbsp;·&nbsp;
+        <a href="forensic-microclimate.html" style="color: var(--signal-teal); text-decoration: none;">15-Slide Microclimate Study</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    function copyShareUrl() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          alert('Direct shareable link copied to clipboard:\n' + url);
+        });
+      } else {
+        prompt('Copy this shareable URL:', url);
+      }
+    }
+  </script>
+</body>
+</html>
