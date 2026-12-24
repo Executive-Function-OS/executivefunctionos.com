@@ -95,7 +95,7 @@
         <div class="lg-breadcrumbs">
             <a href="index.html">EFOS Hub</a>
             <span class="lg-crumb-sep">&rsaquo;</span>
-            <a href="index.html#branches">Cognitive Dynamics</a>
+            <a href="index.html#loop">Cognitive Dynamics</a>
             <span class="lg-crumb-sep">&rsaquo;</span>
             <span class="lg-crumb-current">Percolation Diagnostic Lab (N=1)</span>
         </div>
@@ -103,8 +103,8 @@
             <span class="lg-interrelation-label">Interrelated Nodes:</span>
             <a href="schema_canvas.html" class="lg-node-pill">🕸 Schema Canvas Studio</a>
             <a href="lab.html" class="lg-node-pill">📊 Telemetry Lab (12&times;11)</a>
-            <a href="timeline.html" class="lg-node-pill">📜 Case Forensic Timeline</a>
-            <a href="index.html#interrelations" class="lg-node-pill" style="border-color:var(--color-white-rabbit-gold); color:var(--color-white-rabbit-gold);">🧭 System Atlas &rarr;</a>
+            <a href="rescue.html" class="lg-node-pill">⚖ Document Rescue ($20)</a>
+            <a href="store.html" class="lg-node-pill" style="border-color:var(--color-white-rabbit-gold); color:var(--color-white-rabbit-gold);">🎨 Design Store &rarr;</a>
         </div>
     </div>
 
@@ -113,16 +113,28 @@
         <!-- TAB 1: DASHBOARD -->
         <div id="tab-dashboard" class="space-y-6">
             <!-- Hero / Framing -->
-            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative overflow-hidden space-y-4">
                 <div class="max-w-3xl space-y-2">
                     <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[11px] font-mono">
-                        <i class="fa-solid fa-bolt text-amber-400"></i> N=1 Naturalistic Legal Filing Empirical Model
+                        <i class="fa-solid fa-bolt text-amber-400"></i> Illustrative Synthetic Horizon Model (SPEC_v1 Topology)
                     </div>
                     <h1 class="text-xl sm:text-2xl font-bold text-white">
-                        Cognitive Fragmentation: Modeling Filing Deadline Phase Transitions
+                        Cognitive Fragmentation: Modeling Complex Deadline Phase Transitions
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Under high-stakes legal deadlines, executive function is governed by percolation phase transitions. As cognitive friction intensifies, the giant connected component holding claims, evidence, and procedural rules collapses into fragmented task islands.
+                        Under high-stakes multi-document deadlines, executive function can be analyzed through percolation-inspired network topology. Use the interactive synthetic horizon slider below to explore how bond probability $p$, giant component fraction $P_\infty$, susceptibility $\chi$, and Observer–Operator conductance $C_{OA}$ shift across regimes, or paste a local JSON activity trace in Tab 3 for live client-side null testing.
+                    </p>
+                </div>
+                <!-- Empirical SPEC_v1 Benchmark Summary -->
+                <div class="bg-slate-950/70 border border-teal-500/20 rounded-xl p-4 text-[11px] text-slate-300 space-y-1.5">
+                    <div class="font-mono text-teal-300 font-bold uppercase tracking-wide flex items-center gap-2">
+                        <i class="fa-solid fa-flask"></i> Empirical SPEC_v1 Study Summary (N=1, B=1,000 Seeded Null Envelopes)
+                    </div>
+                    <p class="leading-relaxed">
+                        <strong>Held under BH-FDR:</strong> Strong stepwise semantic jump coherence (Dataset A $z = -35.51$, Dataset B $z = -33.20$, $p = 0.001$ vs. $\mathcal{H}_0^{\text{time}}$); modular semantic percolation ($q_{\text{FDR}} \le 0.0011$ vs. Maslov–Sneppen $\mathcal{H}_0^{\text{deg}}$); rank-adjacent window strengthening ($\max\Delta\chi = +61.8$ on A, $+5.7$ on B); and high-load shifts in Shannon entropy ($+0.576$ bits/4-h, $+1.463$ bits/day), edit burstiness, and 4-h fragmentation.
+                    </p>
+                    <p class="leading-relaxed text-slate-400">
+                        <strong>Honest Falsifications &amp; Confounds:</strong> Blocked-CV next-window forecasting with full percolation features did <em>not</em> beat simple volume + switching ($q = 0.313\text{--}0.518$); calibrated Dakos-style CSD yielded 0/24 primary BH-FDR discoveries; and §5.1 logistic bond-decay calibration ($R^2 = +0.448$ 4-h / $+0.743$ daily) is driven by working-set breadth $\log_2(N_k)$ ($r = 0.974$) rather than Pielou evenness or horizon $\Delta T$.
                     </p>
                 </div>
             </div>
@@ -132,7 +144,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
                     <div class="flex items-center gap-2">
                         <i class="fa-regular fa-clock text-[#0D9488]"></i>
-                        <span class="text-xs font-bold text-white font-mono uppercase">Filing Deadline Countdown Horizon:</span>
+                        <span class="text-xs font-bold text-white font-mono uppercase">Synthetic Horizon Countdown (Illustrative):</span>
                         <span id="label-hours" class="text-xs font-mono font-bold text-teal-400">T-36h (Assembly)</span>
                     </div>
                     <div class="flex items-center gap-2 text-xs font-mono">
@@ -144,7 +156,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <input type="range" id="deadline-range" min="1" max="72" value="36" oninput="onSliderChange(this.value)" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+                    <input type="range" id="deadline-range" aria-label="Hours until deadline" min="1" max="72" value="36" oninput="onSliderChange(this.value)" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer">
                     <div class="flex justify-between text-[10px] font-mono text-slate-500">
                         <span>T-1h (Subcritical Shatter)</span>
                         <span>T-12h (Critical Boundary)</span>
@@ -157,34 +169,34 @@
             <!-- Telemetry Cards -->
             <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
-                    <span class="text-[9px] font-mono uppercase text-slate-400">Fragmentation</span>
+                    <span class="text-[9px] font-mono uppercase text-slate-400">Fragmentation (F = 1 - P∞)</span>
                     <div id="metric-frag" class="text-xl font-black font-mono text-white">32.0%</div>
                     <span id="metric-frag-sub" class="text-[9px] text-teal-400">Coherent Flow</span>
                 </div>
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
-                    <span class="text-[9px] font-mono uppercase text-slate-400">Giant Component</span>
+                    <span class="text-[9px] font-mono uppercase text-slate-400">Giant Component (P∞)</span>
                     <div id="metric-gcc" class="text-xl font-black font-mono text-teal-400">68%</div>
-                    <span class="text-[9px] text-slate-500">Spanning Size</span>
+                    <span id="metric-chi-sub" class="text-[9px] text-slate-400 font-mono">χ = 1.00</span>
                 </div>
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
-                    <span class="text-[9px] font-mono uppercase text-slate-400">Bond Prob (p)</span>
-                    <div id="metric-p" class="text-xl font-black font-mono text-white">0.65</div>
-                    <span class="text-[9px] text-amber-400 font-mono">p_c = 0.42</span>
+                    <span class="text-[9px] font-mono uppercase text-slate-400">O-A Conductance (C_OA)</span>
+                    <div id="metric-coa" class="text-xl font-black font-mono text-white">1.00</div>
+                    <span id="metric-p-sub" class="text-[9px] text-amber-400 font-mono">p = 0.65 | p_c^MR = 0.42</span>
                 </div>
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
-                    <span class="text-[9px] font-mono uppercase text-slate-400">Doc Entropy</span>
+                    <span class="text-[9px] font-mono uppercase text-slate-400">Shannon Entropy H(W_k)</span>
                     <div id="metric-entropy" class="text-xl font-black font-mono text-white">1.85 b</div>
-                    <span class="text-[9px] text-slate-500">Shannon Index</span>
+                    <span class="text-[9px] text-slate-500">Working-Set Dispersion</span>
                 </div>
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
-                    <span class="text-[9px] font-mono uppercase text-slate-400">O-A Lag</span>
-                    <div id="metric-lag" class="text-xl font-black font-mono text-amber-400">3.8h</div>
-                    <span class="text-[9px] text-slate-500">Execution Gap</span>
+                    <span class="text-[9px] font-mono uppercase text-slate-400">Lock-In Rigidity (R_lock)</span>
+                    <div id="metric-rlock" class="text-xl font-black font-mono text-amber-400">0.34</div>
+                    <span id="metric-lag-sub" class="text-[9px] text-slate-400 font-mono">O-A Lag: 3.8h</span>
                 </div>
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
-                    <span class="text-[9px] font-mono uppercase text-slate-400">Typology</span>
+                    <span class="text-[9px] font-mono uppercase text-slate-400">Regime Typology</span>
                     <div id="metric-typology" class="text-sm font-bold font-mono text-white leading-tight mt-1">Complex Navigable</div>
-                    <span class="text-[9px] text-slate-500">State</span>
+                    <span class="text-[9px] text-slate-500">Synthetic State</span>
                 </div>
             </div>
 
@@ -214,23 +226,28 @@
             <!-- Layperson Overview -->
             <details class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden group" open>
                 <summary class="p-4 font-bold text-white cursor-pointer hover:bg-slate-800/50 flex justify-between items-center text-sm">
-                    <span><i class="fa-solid fa-bridge text-amber-400 mr-2"></i> Layperson Intuition: The Suspension Bridge & Edge of Chaos</span>
+                    <span><i class="fa-solid fa-bridge text-amber-400 mr-2"></i> Layperson Intuition: The Suspension Bridge &amp; Canonical Symbols (SPEC_v1)</span>
                     <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
                 </summary>
                 <div class="p-5 pt-1 border-t border-slate-800 text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed">
                     <p>
-                        Imagine your mind as a suspension bridge spanning a canyon. The left cliff is the <strong>Observer</strong> (reading authorities, dockets, and deadlines). The right cliff is the <strong>Operator</strong> (typing paragraphs, filing declarations, organizing exhibits).
+                        Imagine your working session as a suspension bridge spanning a canyon. The left cliff is the <strong>Observer</strong> (reading sources, indexes, and reference logs). The right cliff is the <strong>Operator</strong> (drafting syntheses, compiling artifacts, and shipping deliverables).
                     </p>
                     <p>
-                        The cables holding this together are your <strong>Executive Function Bridges</strong>. As stress rises, individual cables snap. Initially, the bridge stays upright. But at a precise mathematical tipping point called the <strong>Critical Threshold (<span class="font-mono text-amber-400">p_c</span>)</strong>, the loss of one more bond causes the entire span to sever. When this occurs, you still clearly understand what needs to be filed, but cannot mechanically execute it. The problem is structural, not motivational.
+                        The cables holding this together are your <strong>Executive Function Bridges</strong>. To prevent legacy symbol collisions, <span class="font-mono text-teal-300">SPEC_v1</span> strictly separates three quantities:
                     </p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li><strong>Observer–Operator Conductance (<span class="katex-inline" data-math="C_{OA} \in [0,1]"></span>):</strong> Fraction of Observer nodes connected to at least one Operator node (higher = healthier integration).</li>
+                        <li><strong>Lock-In Rigidity (<span class="katex-inline" data-math="R_{\text{lock}} \in [0,1]"></span>):</strong> Sunk-cost / repeat-fixation rigidity (higher = worse structural lock-in).</li>
+                        <li><strong>Molloy–Reed Heterogeneity (<span class="katex-inline" data-math="\kappa_{\text{MR}} = \langle k^2 \rangle / \langle k \rangle"></span>):</strong> Analytical configuration-model reference baseline for percolation threshold <span class="katex-inline" data-math="p_c^{\text{MR}} = 1/(\kappa_{\text{MR}}-1)"></span>.</li>
+                    </ul>
                 </div>
             </details>
 
             <!-- Protocol 1 -->
             <details class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden group">
                 <summary class="p-4 font-bold text-white cursor-pointer hover:bg-slate-800/50 flex justify-between items-center text-sm">
-                    <span><i class="fa-solid fa-code text-teal-400 mr-2"></i> Protocol 1: Digital Interaction Discretization & Vectorization</span>
+                    <span><i class="fa-solid fa-code text-teal-400 mr-2"></i> Protocol 1: Digital Interaction Discretization, Vectorization &amp; DBSCAN Disambiguation</span>
                     <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
                 </summary>
                 <div class="p-5 pt-1 border-t border-slate-800 text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed">
@@ -238,38 +255,42 @@
                     <div class="katex-math" data-math="\mathcal{S} = \big\{ (t_i, a_i, d_i) \big\}_{i=1}^N, \quad t_1 \le t_2 \le \dots \le t_N"></div>
                     <p>In sliding temporal window <span class="katex-inline" data-math="W_k = [t_0 + k\Delta t, t_0 + (k+1)\Delta t]"></span>, the feature vector is extracted:</p>
                     <div class="katex-math" data-math="\mathbf{x}_k = \begin{bmatrix} v_k \\ H(W_k) \\ \tau_k \\ \beta_k \end{bmatrix} = \begin{bmatrix} \frac{|W_k|}{\Delta t} \\ -\sum_{d \in \mathcal{D}_k} p(d) \log_2 p(d) \\ \frac{1}{|W_k|-1} \sum_{i=1}^{|W_k|-1} (t_{i+1} - t_i) \\ \frac{\text{burst edits}}{\text{total actions}} \end{bmatrix}"></div>
+                    <p><strong>DBSCAN Noise Disambiguation (<span class="font-mono text-teal-300">SPEC_v1 §3.3</span>):</strong> Off-cluster points (label <span class="font-mono">-1</span>) are not treated as uniformly pathological. They are separated into <span class="font-mono text-teal-300">noise_exploratory</span> when <span class="katex-inline" data-math="H(W_k) \le \tilde{H} \land \tau_k \ge \tilde{\tau}"></span> (deliberate, focused off-cluster exploration) versus <span class="font-mono text-amber-300">noise_thrash</span> otherwise.</p>
                 </div>
             </details>
 
             <!-- Protocol 2 -->
             <details class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden group">
                 <summary class="p-4 font-bold text-white cursor-pointer hover:bg-slate-800/50 flex justify-between items-center text-sm">
-                    <span><i class="fa-solid fa-diagram-project text-teal-400 mr-2"></i> Protocol 2: Tripartite Cognitive Graph Topology & Bond Probability Function</span>
+                    <span><i class="fa-solid fa-diagram-project text-teal-400 mr-2"></i> Protocol 2: Tripartite Cognitive Graph Topology &amp; Logistic Bond Law (SPEC_v1 §5.1)</span>
                     <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
                 </summary>
                 <div class="p-5 pt-1 border-t border-slate-800 text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed">
-                    <p>The cognitive working workspace is mapped onto a tripartite interaction graph <span class="katex-inline" data-math="\mathcal{G} = (\mathcal{V}, \mathcal{E})"></span> partitioned into three functional tiers:</p>
+                    <p>The working workspace is mapped onto a tripartite interaction graph <span class="katex-inline" data-math="\mathcal{G} = (\mathcal{V}, \mathcal{E})"></span> partitioned into three functional tiers:</p>
                     <div class="katex-math" data-math="\mathcal{V} = \mathcal{V}_O \cup \mathcal{V}_{EF} \cup \mathcal{V}_A"></div>
-                    <p>Where <span class="katex-inline" data-math="\mathcal{V}_O"></span> represents the <strong>Observer Subsystem</strong> (dockets, authorities, and evidence intake), <span class="katex-inline" data-math="\mathcal{V}_{EF}"></span> represents <strong>Executive Function Bridges</strong> (scaffolding tokens, checklists, and chronological anchors), and <span class="katex-inline" data-math="\mathcal{V}_A"></span> represents the <strong>Operator / Action Subsystem</strong> (motion drafting and filing execution).</p>
-                    <p>The dynamic edge occupation probability <span class="katex-inline" data-math="p \in [0, 1]"></span> across adjacent layers is parameterized by the interaction feature vector <span class="katex-inline" data-math="\mathbf{x}_k"></span> and deadline compression <span class="katex-inline" data-math="\Delta T"></span>:</p>
-                    <div class="katex-math" data-math="p(\mathbf{x}_k, \Delta T) = \frac{1}{1 + \exp\Big( \gamma_1 H(W_k) + \gamma_2 \beta_k - \gamma_0 \ln\big(\frac{\Delta T}{\Delta T_{\text{crit}}}\big) \Big)}"></div>
-                    <p>As task switching entropy <span class="katex-inline" data-math="H(W_k)"></span> surges and deadline stress compresses (<span class="katex-inline" data-math="\Delta T \to 0"></span>), unassisted direct edges sever, requiring robust transmission across <span class="katex-inline" data-math="\mathcal{V}_{EF}"></span> to maintain command propagation before reaching the percolation breakdown threshold.</p>
+                    <p>Where <span class="katex-inline" data-math="\mathcal{V}_O"></span> represents the <strong>Observer Subsystem</strong> (source reading, search, and intake), <span class="katex-inline" data-math="\mathcal{V}_{EF}"></span> represents <strong>Executive Function Bridges</strong> (manifests, checklists, and chronological anchors), and <span class="katex-inline" data-math="\mathcal{V}_A"></span> represents the <strong>Operator / Action Subsystem</strong> (drafting, editing, and compilation).</p>
+                    <p>The canonical feature-coupled logistic bond-occupation probability (<span class="font-mono text-teal-300">SPEC_v1 §5.1</span>) is:</p>
+                    <div class="katex-math" data-math="p(\mathbf{x}_k, \Delta T) = \sigma\!\Big(\gamma_0 \ln\frac{\Delta T}{\Delta T_{\text{crit}}} - \gamma_1 H(W_k) - \gamma_2 \beta_k + \gamma_b\Big)"></div>
+                    <p class="text-xs bg-slate-950/70 border border-amber-500/20 rounded-lg p-3 text-slate-300">
+                        <strong class="text-amber-300">Empirical M3 Mechanistic Decomposition:</strong> While `entropy_only` achieves strong out-of-sample calibration ($R^2 = +0.448$ at 4-h; $+0.743$ daily), mechanistic ablation reveals this is driven primarily by <strong>working-set breadth <span class="katex-inline" data-math="\log_2(N_k)"></span></strong> (`size_only_log2_n` $R^2 = +0.426$ 4-h / $+0.748$ daily; $r(H, \log_2 N_k) = 0.974$), whereas size-normalized Pielou evenness $H/\log_2(N_k)$ yields negative OOS $R^2$ ($-0.071$ / $-0.278$) and the horizon proxy $\Delta T$ has $\hat{\gamma}_0 \approx 0$.
+                    </p>
                 </div>
             </details>
 
             <!-- Protocol 3 -->
             <details class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden group" open>
                 <summary class="p-4 font-bold text-white cursor-pointer hover:bg-slate-800/50 flex justify-between items-center text-sm">
-                    <span><i class="fa-solid fa-network-wired text-teal-400 mr-2"></i> Protocol 3: Percolation Graph Theory & Phase Breakdown Proof</span>
+                    <span><i class="fa-solid fa-network-wired text-teal-400 mr-2"></i> Protocol 3: Finite-Size Susceptibility &amp; Molloy–Reed Reference Baseline (SPEC_v1 §4.3)</span>
                     <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
                 </summary>
                 <div class="p-5 pt-1 border-t border-slate-800 text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed">
-                    <p>By the Molloy-Reed criterion, a giant connected component spans the cognitive graph if and only if:</p>
-                    <div class="katex-math" data-math="\kappa = \frac{\langle k^2 \rangle}{\langle k \rangle} > 2"></div>
-                    <p>The critical percolation threshold satisfies:</p>
-                    <div class="katex-math" data-math="p_c = \frac{\langle k \rangle}{\langle k^2 \rangle - \langle k \rangle}"></div>
-                    <p><strong>The Disconnection Theorem:</strong> In the subcritical regime (<span class="katex-inline" data-math="p < p_c"></span>), the probability of command propagation from Observer to Operator approaches zero:</p>
-                    <div class="katex-math" data-math="\lim_{|V| \to \infty} \mathbb{P}\big(u \rightsquigarrow v \mid p < p_c\big) = 0, \quad \forall u \in V_O, \; v \in V_A"></div>
+                    <p>In finite empirical graphs, the primary percolation signatures are the Giant Connected Component fraction <span class="katex-inline" data-math="P_\infty = s_1 / N"></span>, Fragmentation <span class="katex-inline" data-math="F = 1 - P_\infty"></span>, and finite-size susceptibility over non-giant components:</p>
+                    <div class="katex-math" data-math="\chi = \frac{\sum_{j \ge 2} s_j^2}{\sum_{j \ge 2} s_j} \in \big[0, \lfloor N/2 \rfloor\big]"></div>
+                    <p>As an analytical configuration-model reference baseline, the Molloy–Reed heterogeneity parameter and critical bond threshold are:</p>
+                    <div class="katex-math" data-math="\kappa_{\text{MR}} = \frac{\langle k^2 \rangle}{\langle k \rangle} > 2, \qquad p_c^{\text{MR}} = \frac{1}{\kappa_{\text{MR}} - 1} = \frac{\langle k \rangle}{\langle k^2 \rangle - \langle k \rangle}"></div>
+                    <p class="text-xs bg-slate-950/70 border border-slate-700 rounded-lg p-3 text-slate-400">
+                        <strong class="text-slate-200">SPEC_v1 §4.3 Analytical Caveat:</strong> <span class="katex-inline" data-math="p_c^{\text{MR}}"></span> assumes an infinite, locally tree-like, unclustered configuration-model graph. Real semantic-temporal work graphs are finite, highly clustered, and tripartite block-structured; therefore <span class="katex-inline" data-math="p_c^{\text{MR}}"></span> serves strictly as an analytical reference baseline alongside empirical <span class="katex-inline" data-math="\chi"></span> peaks and Gardner-style Monte Carlo null envelopes (<span class="katex-inline" data-math="\mathcal{H}_0^{\text{time}}, \mathcal{H}_0^{\text{deg}}"></span>).
+                    </p>
                 </div>
             </details>
         </div>
@@ -277,28 +298,36 @@
         <!-- TAB 3: INGEST -->
         <div id="tab-ingest" class="space-y-4 max-w-4xl mx-auto hidden">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-                <h3 class="font-bold text-white text-base">Paste Google Takeout / Drive Activity JSON</h3>
-                <p class="text-xs text-slate-400">
-                    All extraction and calculations happen 100% locally in your browser session. Zero data exfiltration.
-                </p>
-                <textarea id="raw-json-input" placeholder='[{"header":"Google Docs","title":"Edited Memorandum of Law","time":"2026-10-18T12:30:00Z"}]' class="w-full h-40 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-teal-300 focus:outline-none focus:border-teal-500"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-bold text-white text-base">Local Activity JSON Ingest &amp; Seeded Gardner Null Test</h2>
+                        <p class="text-xs text-slate-400">
+                            All parsing, graph metrics ($P_\infty, F, \chi, C_{OA}, R_{\text{lock}}, H$), and $B=200$ temporal-shuffle null permutations run 100% locally in your browser. Zero bytes leave your machine.
+                        </p>
+                    </div>
+                    <button onclick="loadSampleTrace()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-mono transition">
+                        <i class="fa-solid fa-vial mr-1"></i> Load Sample Anonymized Trace
+                    </button>
+                </div>
+                <textarea id="raw-json-input" placeholder='[{"header":"Docs","title":"Edited Core_Synthesis_Draft.md","time":"2026-10-18T12:30:00Z"}]' class="w-full h-40 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-teal-300 focus:outline-none focus:border-teal-500"></textarea>
                 <button onclick="parseTakeoutInput()" class="px-4 py-2 bg-[#0D9488] hover:bg-teal-600 text-white rounded-lg text-xs font-bold transition">
-                    <i class="fa-solid fa-play mr-1"></i> Parse & Simulate Local Trace
+                    <i class="fa-solid fa-play mr-1"></i> Compute SPEC_v1 Metrics &amp; Run B=200 Null Test
                 </button>
+                <div id="ingest-results-panel" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3 text-xs"></div>
             </div>
         </div>
     </main>
 
     <!-- Client-Side Engine Script -->
     <script>
-        const COURT_DOCUMENTS = [
-            { id: "doc_caselaw", name: "Westlaw_ORCP71_Authorities", role: "Observer", category: "authority" },
-            { id: "doc_docket", name: "Odyssey_Filing_Portal", role: "Observer", category: "docket" },
-            { id: "doc_comms", name: "Conferral_Communications", role: "Observer", category: "email" },
-            { id: "doc_exhibits", name: "Exhibit_Index_A_through_M", role: "ExecutiveBridge", category: "exhibits" },
-            { id: "doc_checklist", name: "UTCR_Compliance_Checklist", role: "ExecutiveBridge", category: "rules" },
-            { id: "doc_memo", name: "Memorandum_of_Law.gdoc", role: "Operator", category: "pleading" },
-            { id: "doc_decl", name: "Declaration_Chronology.gdoc", role: "Operator", category: "declaration" }
+        const WORKSPACE_DOCUMENTS = [
+            { id: "doc_sources", name: "Primary_Source_Corpus", role: "Observer", category: "source" },
+            { id: "doc_index", name: "Reference_Index_Portal", role: "Observer", category: "index" },
+            { id: "doc_comms", name: "External_Correspondence_Log", role: "Observer", category: "comms" },
+            { id: "doc_manifest", name: "Artifact_Manifest_A_through_M", role: "ExecutiveBridge", category: "manifest" },
+            { id: "doc_checklist", name: "Verification_Gate_Checklist", role: "ExecutiveBridge", category: "checklist" },
+            { id: "doc_draft", name: "Core_Synthesis_Draft.md", role: "Operator", category: "draft" },
+            { id: "doc_ledger", name: "Chronological_Audit_Ledger.md", role: "Operator", category: "ledger" }
         ];
 
         function switchTab(tab) {
@@ -319,42 +348,95 @@
             onSliderChange(h);
         }
 
+        function computeGraphStats(nodes, edges) {
+            const adj = new Map();
+            nodes.forEach(n => adj.set(n.id, new Set()));
+            edges.forEach(([u, v]) => {
+                if (adj.has(u) && adj.has(v)) {
+                    adj.get(u).add(v);
+                    adj.get(v).add(u);
+                }
+            });
+            const visited = new Set();
+            const comps = [];
+            for (const n of nodes) {
+                if (visited.has(n.id)) continue;
+                const comp = [];
+                const stack = [n.id];
+                visited.add(n.id);
+                while (stack.length) {
+                    const cur = stack.pop();
+                    comp.push(cur);
+                    for (const nb of adj.get(cur)) {
+                        if (!visited.has(nb)) {
+                            visited.add(nb);
+                            stack.push(nb);
+                        }
+                    }
+                }
+                comps.push(comp);
+            }
+            comps.sort((a, b) => b.length - a.length);
+            const N = nodes.length;
+            const pInf = N > 0 ? comps[0].length / N : 0;
+            const frag = 1 - pInf;
+            let chiNum = 0, chiDen = 0;
+            for (let i = 1; i < comps.length; i++) {
+                chiNum += comps[i].length * comps[i].length;
+                chiDen += comps[i].length;
+            }
+            const chi = chiDen > 0 ? chiNum / chiDen : 0;
+
+            const nodeById = new Map(nodes.map(n => [n.id, n]));
+            const oNodes = nodes.filter(n => n.role === 'Observer');
+            const aSet = new Set(nodes.filter(n => n.role === 'Operator').map(n => n.id));
+            let connectedO = 0;
+            if (oNodes.length > 0 && aSet.size > 0) {
+                for (const comp of comps) {
+                    const hasA = comp.some(id => aSet.has(id));
+                    if (hasA) {
+                        for (const id of comp) {
+                            if (nodeById.get(id)?.role === 'Observer') connectedO++;
+                        }
+                    }
+                }
+            }
+            const cOA = oNodes.length > 0 ? connectedO / oNodes.length : 1.0;
+            return { pInf, frag, chi, cOA };
+        }
+
         function onSliderChange(hours) {
             hours = Number(hours);
-            let phase = "", p = 0.88, entropy = 1.15, lag = 1.2, typo = "Solvable";
+            let phase = "", p = 0.88, entropy = 1.15, lag = 1.2, rLock = 0.22, typo = "Solvable";
             const pc = 0.42;
 
             if (hours >= 48) {
                 phase = `T-${hours}h (Supercritical Flow)`;
-                p = 0.88; entropy = 1.15; lag = 1.2; typo = "Solvable";
+                p = 0.88; entropy = 1.15; lag = 1.2; rLock = 0.22; typo = "Solvable";
             } else if (hours >= 24) {
                 phase = `T-${hours}h (Complex Navigable)`;
-                p = 0.65; entropy = 1.85; lag = 3.8; typo = "Complex Navigable";
+                p = 0.65; entropy = 1.85; lag = 3.8; rLock = 0.34; typo = "Complex Navigable";
             } else if (hours >= 8) {
                 phase = `T-${hours}h (Critical Boundary)`;
-                p = 0.44; entropy = 2.45; lag = 8.5; typo = "Corrupted";
+                p = 0.44; entropy = 2.45; lag = 8.5; rLock = 0.61; typo = "Corrupted";
             } else {
                 phase = `T-${hours}h (Subcritical Shatter)`;
-                p = 0.21; entropy = 2.78; lag = 18.0; typo = "Paradox";
+                p = 0.21; entropy = 2.78; lag = 18.0; rLock = 0.84; typo = "Paradox";
             }
 
-            let gcc = 0;
-            if (p > pc) {
-                const delta = (p - pc) / (1 - pc);
-                gcc = Math.min(1, Math.max(0.05, Math.pow(delta, 0.45) * 0.95 + 0.05));
-            } else {
-                gcc = Math.max(0.04, p * 0.2);
-            }
-            const frag = Math.max(0, 1 - gcc);
+            const stats = renderGraph(p, pc);
 
-            // Update UI
+            // Update UI with canonical SPEC_v1 metrics from the rendered topology
             document.getElementById('label-hours').innerText = phase;
-            document.getElementById('metric-frag').innerText = (frag * 100).toFixed(1) + '%';
-            document.getElementById('metric-frag-sub').innerText = frag > 0.5 ? 'Subcritical Shatter' : 'Coherent Flow';
-            document.getElementById('metric-gcc').innerText = (gcc * 100).toFixed(0) + '%';
-            document.getElementById('metric-p').innerText = p.toFixed(2);
+            document.getElementById('metric-frag').innerText = (stats.frag * 100).toFixed(1) + '%';
+            document.getElementById('metric-frag-sub').innerText = stats.frag > 0.5 ? 'Subcritical Shatter' : 'Coherent Flow';
+            document.getElementById('metric-gcc').innerText = (stats.pInf * 100).toFixed(0) + '%';
+            document.getElementById('metric-chi-sub').innerText = `χ = ${stats.chi.toFixed(2)}`;
+            document.getElementById('metric-coa').innerText = stats.cOA.toFixed(2);
+            document.getElementById('metric-p-sub').innerText = `p = ${p.toFixed(2)} | p_c^MR = ${pc.toFixed(2)}`;
             document.getElementById('metric-entropy').innerText = entropy.toFixed(2) + ' b';
-            document.getElementById('metric-lag').innerText = lag.toFixed(1) + 'h';
+            document.getElementById('metric-rlock').innerText = rLock.toFixed(2);
+            document.getElementById('metric-lag-sub').innerText = `O-A Lag: ${lag.toFixed(1)}h`;
             document.getElementById('metric-typology').innerText = typo;
 
             const badge = document.getElementById('canvas-status-badge');
@@ -365,8 +447,6 @@
                 badge.innerText = 'SUBCRITICAL (FRAGMENTED)';
                 badge.className = 'px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 font-mono animate-pulse';
             }
-
-            renderGraph(p, pc);
         }
 
         function renderGraph(p, pc) {
@@ -374,9 +454,9 @@
             const w = 760, h = 380;
             const xO = w * 0.18, xEF = w * 0.50, xA = w * 0.82;
 
-            const oDocs = COURT_DOCUMENTS.filter(d => d.role === "Observer");
-            const efDocs = COURT_DOCUMENTS.filter(d => d.role === "ExecutiveBridge");
-            const aDocs = COURT_DOCUMENTS.filter(d => d.role === "Operator");
+            const oDocs = WORKSPACE_DOCUMENTS.filter(d => d.role === "Observer");
+            const efDocs = WORKSPACE_DOCUMENTS.filter(d => d.role === "ExecutiveBridge");
+            const aDocs = WORKSPACE_DOCUMENTS.filter(d => d.role === "Operator");
 
             const nodes = [];
             oDocs.forEach((d, i) => nodes.push({ ...d, x: xO, y: 100 + i * 90, layer: "O" }));
@@ -389,7 +469,6 @@
                 <text x="${xA}" y="40" text-anchor="middle" fill="#64748B" font-size="11" font-family="monospace">OPERATOR OUTPUT</text>
             `;
 
-            // Draw Edges
             const oNodes = nodes.filter(n => n.layer === "O");
             const efNodes = nodes.filter(n => n.layer === "EF");
             const aNodes = nodes.filter(n => n.layer === "A");
@@ -397,10 +476,13 @@
             let seed = 42;
             function rand() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
 
+            const activeEdges = [];
+
             oNodes.forEach(o => {
                 efNodes.forEach(ef => {
                     const thresh = 0.25 + rand() * 0.60;
                     const connected = p >= thresh;
+                    if (connected) activeEdges.push([o.id, ef.id]);
                     html += `<line x1="${o.x}" y1="${o.y}" x2="${ef.x}" y2="${ef.y}" stroke="${connected ? '#0D9488' : '#D97706'}" stroke-width="${connected ? 2.5 : 1}" stroke-opacity="${connected ? 0.75 : 0.15}" stroke-dasharray="${connected ? '' : '3 4'}" />`;
                 });
             });
@@ -409,11 +491,11 @@
                 aNodes.forEach(a => {
                     const thresh = 0.20 + rand() * 0.65;
                     const connected = p >= thresh;
+                    if (connected) activeEdges.push([ef.id, a.id]);
                     html += `<line x1="${ef.x}" y1="${ef.y}" x2="${a.x}" y2="${a.y}" stroke="${connected ? '#0D9488' : '#D97706'}" stroke-width="${connected ? 2.5 : 1}" stroke-opacity="${connected ? 0.75 : 0.15}" stroke-dasharray="${connected ? '' : '3 4'}" />`;
                 });
             });
 
-            // Draw Nodes
             nodes.forEach(n => {
                 const isEF = n.layer === "EF";
                 const color = isEF ? "#0D9488" : n.layer === "O" ? "#3B82F6" : "#10B981";
@@ -429,11 +511,12 @@
             });
 
             svg.innerHTML = html;
+            return computeGraphStats(nodes, activeEdges);
         }
 
         function renderAllMath() {
             if (typeof renderMathInElement === 'function') {
-                renderMathInElement(document.getElementById('tab-science'), {
+                renderMathInElement(document.body, {
                     delimiters: [
                         {left: '$$', right: '$$', display: true},
                         {left: '$', right: '$', display: false}
@@ -457,14 +540,146 @@
             });
         }
 
+        function loadSampleTrace() {
+            const sample = [
+                {"header":"Docs","title":"Viewed Primary_Source_Corpus","time":"2026-10-18T10:00:00Z"},
+                {"header":"Docs","title":"Viewed Primary_Source_Corpus","time":"2026-10-18T10:04:00Z"},
+                {"header":"Docs","title":"Edited Verification_Gate_Checklist","time":"2026-10-18T10:08:00Z"},
+                {"header":"Docs","title":"Edited Core_Synthesis_Draft.md","time":"2026-10-18T10:12:00Z"},
+                {"header":"Docs","title":"Edited Core_Synthesis_Draft.md","time":"2026-10-18T10:16:00Z"},
+                {"header":"Docs","title":"Edited Core_Synthesis_Draft.md","time":"2026-10-18T10:20:00Z"},
+                {"header":"Docs","title":"Viewed Reference_Index_Portal","time":"2026-10-18T11:30:00Z"},
+                {"header":"Docs","title":"Viewed Reference_Index_Portal","time":"2026-10-18T11:35:00Z"},
+                {"header":"Docs","title":"Edited Artifact_Manifest_A_through_M","time":"2026-10-18T11:40:00Z"},
+                {"header":"Docs","title":"Edited Chronological_Audit_Ledger.md","time":"2026-10-18T11:44:00Z"},
+                {"header":"Docs","title":"Edited Chronological_Audit_Ledger.md","time":"2026-10-18T11:48:00Z"},
+                {"header":"Docs","title":"Viewed External_Correspondence_Log","time":"2026-10-18T14:00:00Z"}
+            ];
+            document.getElementById('raw-json-input').value = JSON.stringify(sample, null, 2);
+            parseTakeoutInput();
+        }
+
+        function mulberry32(a) {
+            return function() {
+                let t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ t >>> 15, t | 1);
+                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+
         function parseTakeoutInput() {
-            const raw = document.getElementById('raw-json-input').value;
+            const raw = document.getElementById('raw-json-input').value.trim();
+            const panel = document.getElementById('ingest-results-panel');
+            if (!raw) {
+                panel.classList.remove('hidden');
+                panel.innerHTML = '<div class="text-amber-400 font-mono">Paste a JSON array or click "Load Sample Anonymized Trace" first.</div>';
+                return;
+            }
             try {
-                const data = JSON.parse(raw);
-                const count = Array.isArray(data) ? data.length : (data.activities?.length || 0);
-                alert(`Successfully parsed ${count} client-side activity events! Ingestion mapped into memory.`);
+                const parsed = JSON.parse(raw);
+                const list = Array.isArray(parsed) ? parsed : (parsed.activities || []);
+                if (!list.length) throw new Error('Empty activity list');
+
+                const events = list.map((item, idx) => {
+                    const title = String(item.title || item.header || 'Item_' + idx);
+                    const t = item.time ? Date.parse(item.time) : (item.timestamp ? Date.parse(item.timestamp) : idx * 60000);
+                    const lower = title.toLowerCase();
+                    const role = (lower.includes('checklist') || lower.includes('manifest') || lower.includes('index_and'))
+                        ? 'ExecutiveBridge'
+                        : (lower.includes('edit') || lower.includes('creat') || lower.includes('draft') || lower.includes('ledger'))
+                        ? 'Operator'
+                        : 'Observer';
+                    const target = title.replace(/^(viewed|opened|edited|created|modified)\s+/i, '').trim();
+                    return { t: Number.isFinite(t) ? t : idx * 60000, role, target };
+                }).sort((a, b) => a.t - b.t);
+
+                // Shannon entropy H over targets
+                const counts = new Map();
+                const nodeRoles = new Map();
+                events.forEach(ev => {
+                    counts.set(ev.target, (counts.get(ev.target) || 0) + 1);
+                    if (!nodeRoles.has(ev.target) || ev.role === 'Operator') nodeRoles.set(ev.target, ev.role);
+                });
+                let H = 0;
+                counts.forEach(c => {
+                    const prob = c / events.length;
+                    H -= prob * Math.log2(prob);
+                });
+
+                // Co-occurrence graph (edges between targets touched within 30 min)
+                const nodes = Array.from(nodeRoles.entries()).map(([id, role]) => ({ id, role }));
+                const edgeSet = new Set();
+                const edges = [];
+                const winMs = 30 * 60 * 1000;
+                for (let i = 0; i < events.length; i++) {
+                    for (let j = i + 1; j < events.length; j++) {
+                        if (events[j].t - events[i].t > winMs) break;
+                        if (events[i].target !== events[j].target) {
+                            const key = [events[i].target, events[j].target].sort().join('||');
+                            if (!edgeSet.has(key)) {
+                                edgeSet.add(key);
+                                edges.push([events[i].target, events[j].target]);
+                            }
+                        }
+                    }
+                }
+                const gStats = computeGraphStats(nodes, edges);
+
+                // Empirical stepwise transition jump rate & B=200 seeded temporal-shuffle null (H_0^time)
+                function jumpRate(seq) {
+                    if (seq.length < 2) return 0;
+                    let jumps = 0;
+                    for (let i = 1; i < seq.length; i++) {
+                        if (seq[i] !== seq[i - 1]) jumps++;
+                    }
+                    return jumps / (seq.length - 1);
+                }
+                const targets = events.map(e => e.target);
+                const obsJump = jumpRate(targets);
+                const B = 200;
+                const rng = mulberry32(20261123);
+                const nullJumps = [];
+                let leCount = 0;
+                for (let b = 0; b < B; b++) {
+                    const perm = [...targets];
+                    for (let i = perm.length - 1; i > 0; i--) {
+                        const j = Math.floor(rng() * (i + 1));
+                        [perm[i], perm[j]] = [perm[j], perm[i]];
+                    }
+                    const jr = jumpRate(perm);
+                    nullJumps.push(jr);
+                    if (jr <= obsJump + 1e-12) leCount++;
+                }
+                nullJumps.sort((a, b) => a - b);
+                const nullMean = nullJumps.reduce((s, x) => s + x, 0) / B;
+                const nullStd = Math.sqrt(nullJumps.reduce((s, x) => s + Math.pow(x - nullMean, 2), 0) / Math.max(1, B - 1));
+                const ciLow = nullJumps[Math.floor(0.025 * B)];
+                const ciHigh = nullJumps[Math.min(B - 1, Math.floor(0.975 * B))];
+                const zScore = nullStd > 1e-9 ? (obsJump - nullMean) / nullStd : 0;
+                const pVal = (1 + leCount) / (B + 1);
+
+                panel.classList.remove('hidden');
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="font-mono font-bold text-teal-300">Client-Side SPEC_v1 Trace Analysis (${events.length} events, ${nodes.length} unique targets)</span>
+                        <span class="font-mono text-[10px] text-slate-400">Seeded H_0^time (B=${B})</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono">
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">P_inf</div><div class="text-sm font-bold text-teal-400">${(gStats.pInf * 100).toFixed(1)}%</div></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">Fragmentation F</div><div class="text-sm font-bold text-white">${(gStats.frag * 100).toFixed(1)}%</div></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">Susceptibility χ</div><div class="text-sm font-bold text-white">${gStats.chi.toFixed(2)}</div></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">Conductance C_OA</div><div class="text-sm font-bold text-teal-300">${gStats.cOA.toFixed(2)}</div></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">Entropy H(W_k)</div><div class="text-sm font-bold text-white">${H.toFixed(2)} b</div></div>
+                    </div>
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-lg p-3 font-mono text-[11px] text-slate-300">
+                        <div><strong>Stepwise Target-Switch Rate:</strong> observed = <span class="text-teal-300">${obsJump.toFixed(3)}</span> vs. H_0^time mean = ${nullMean.toFixed(3)} (95% null envelope [${ciLow.toFixed(3)}, ${ciHigh.toFixed(3)}])</div>
+                        <div class="mt-1"><strong>Exact Finite-Sample One-Sided Test (Coherence):</strong> z = <span class="text-amber-300">${zScore.toFixed(2)}</span>, p = <span class="text-amber-300">${pVal.toFixed(4)}</span></div>
+                    </div>
+                `;
             } catch (e) {
-                alert('Invalid JSON input format.');
+                panel.classList.remove('hidden');
+                panel.innerHTML = '<div class="text-rose-400 font-mono">Invalid JSON input format. Expected an array of activity objects or {"activities": [...]}.</div>';
             }
         }
 
